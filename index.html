@@ -118,6 +118,12 @@ body{background:#F6F3EC}
 }
 @media(min-width:900px) and (max-width:999px){.hd .lg{width:136px!important}.nav{gap:16px}.nav a{font-size:14px}.hd-call{padding:0 14px;font-size:14px!important}}
 @media(min-width:900px) and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.loc{background:rgba(246,243,236,.58);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5),0 4px 18px rgba(21,23,15,.18)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.loc{background:rgba(246,243,236,.9)}}
+.dot{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#A8481E;animation:blink 1.4s ease-in-out infinite}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#A8481E;animation:dotping 1.4s ease-out infinite}
+@keyframes dotping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){.dot,.dot::after{animation:none}}
 /* Mobile and short windows: the floating button waits until the hero call button has scrolled away */
 @media(max-width:899px),(max-height:720px){.fab{transition:opacity .3s,transform .3s,visibility .3s}.fab.wait{opacity:0;visibility:hidden;transform:scale(.8)}}
 /* Entrance animations: only active when the script below is running and motion is allowed */
@@ -161,7 +167,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 <section class="hero" style="padding: 0 0 48px">
 <div class="hero-media" style="position: relative">
 <picture><source media="(min-width:900px)" srcset="/images/hero-exterior.webp"><img src="https://sanctuarymh.com/_next/static/media/exterior.6b4edd60.webp" alt="Sanctuary residential property in Southwest Ranches, Florida" style="display: block; width: 100%; height: 300px; object-fit: cover"></picture>
-<div style="position: absolute; left: 20px; bottom: 16px; background: #F6F3EC; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #46503A; display: flex; gap: 6px; align-items: center"><span style="width: 7px; height: 7px; border-radius: 4px; background: #A8481E"></span>New location · Southwest Ranches, FL</div>
+<div class="loc" style="position: absolute; left: 20px; bottom: 16px; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #1F2219; display: flex; gap: 6px; align-items: center"><span class="dot"></span>New location · Southwest Ranches, FL</div>
 </div>
 <div class="hero-copy" style="padding: 28px 20px 0; display: flex; flex-direction: column; gap: 16px">
 <h1 class="serif" style="margin: 0; font-size: 40px; line-height: 1.08; font-weight: 500; letter-spacing: -0.01em; text-wrap: balance">Your future is waiting for you.</h1>
