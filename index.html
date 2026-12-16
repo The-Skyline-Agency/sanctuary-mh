@@ -124,6 +124,9 @@ body{background:#F6F3EC}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#A8481E;animation:dotping 1.4s ease-out infinite}
 @keyframes dotping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.dot,.dot::after{animation:none}}
+@media(max-width:899px){.hd-call{width:auto!important;padding:0 14px 0 12px;gap:6px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}.hd-call svg{width:18px;height:18px}}
+@media(max-width:359px){.hd .lg{width:118px!important}}
+@media(min-width:900px){.hd-txt{display:none}}
 /* Mobile and short windows: the floating button waits until the hero call button has scrolled away */
 @media(max-width:899px),(max-height:720px){.fab{transition:opacity .3s,transform .3s,visibility .3s}.fab.wait{opacity:0;visibility:hidden;transform:scale(.8)}}
 /* Entrance animations: only active when the script below is running and motion is allowed */
@@ -158,7 +161,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 <a href="#" aria-label="Sanctuary home" style="display: flex"><span class="lg" role="img" aria-label="Sanctuary Mental Health &amp; Wellness" style="width: 150px"></span></a>
 <nav class="nav" aria-label="Main"><a href="#about">About</a><a href="#levels">Levels of care</a><a href="#treat">What we treat</a><a href="#insurance">Insurance</a><a href="#facilities">Facilities</a></nav>
 <div style="display: flex; gap: 8px; align-items: center">
-<a href="tel:8883870791" aria-label="Call us" class="hd-call" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #46503A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span class="hd-num">(888) 387-0791</span></a>
+<a href="tel:8883870791" aria-label="Call us" class="hd-call" style="width: 44px; height: 44px; border-radius: 22px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; color: #46503A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"></path></svg><span class="hd-txt" aria-hidden="true">Call Us</span><span class="hd-num">(888) 387-0791</span></a>
 <button class="menu" aria-label="Open menu" style="width: 44px; height: 44px; border-radius: 22px; border: 1.5px solid rgba(255,255,255,.7); background: transparent; display: flex; align-items: center; justify-content: center; color: #FFFFFF; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
 </div>
 </header>
