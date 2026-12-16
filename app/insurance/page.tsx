@@ -33,9 +33,9 @@ export default function InsurancePage() {
           <Heading eyebrow={process.eyebrow} title={process.title} />
           <div data-rv className="prose">{process.body.slice(0, start).map((n, i) => n.t === "p" && <p key={i} dangerouslySetInnerHTML={{ __html: n.html }} />)}</div>
         </div>
-        <ol className="grid gap-8 lg:grid-cols-3 lg:gap-10">
+        <ol className="grid gap-4 lg:grid-cols-3 lg:gap-5">
           {steps.map((s, i) => (
-            <li key={s.title} data-rv className="flex flex-col gap-3 border-t border-edge pt-5">
+            <li key={s.title} data-rv className="flex flex-col gap-3 rounded-[18px] border border-line bg-sand p-6 lg:gap-4 lg:rounded-[22px] lg:p-8">
               <span aria-hidden className="font-serif text-[38px] leading-none font-medium text-clay lg:text-[54px]">{i + 1}</span>
               <h3 className="text-[20px] font-semibold">{s.title}</h3>
               {s.text.map((html, j) => <p key={j} className="text-soft" dangerouslySetInnerHTML={{ __html: html }} />)}
