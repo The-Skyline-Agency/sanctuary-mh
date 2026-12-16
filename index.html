@@ -23,7 +23,8 @@ input::placeholder{color:#7A8070}
 @keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(1.7);opacity:0}}@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.fab::before,.fab svg{animation:none}}
 @media(max-width:359px){.gr{zoom:.82}}
-.nav,.hd-num{display:none}
+.nav,.hd-num,.ins-track.copy{display:none}
+.ins-track{display:contents}
 .duo{display:contents}
 /* Desktop: inline styles hold the mobile layout, so overrides need !important */
 @media(min-width:900px){
@@ -55,10 +56,16 @@ body{background:#F6F3EC}
 .cta>a:nth-child(2):hover{background:#FFFFFF}
 .gr{min-height:60px!important;font-size:15px!important;gap:12px!important;color:#FFFFFF!important;border-color:rgba(255,255,255,.4)!important}
 .gr>span:nth-child(2){color:#F0A75A!important}
-.insu{padding:72px var(--g)!important;display:grid!important;grid-template-columns:1fr auto;align-items:end;gap:32px!important}
-.ins-grid{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:10px!important}
+.insu{padding:80px 0!important;display:grid!important;grid-template-columns:var(--g) minmax(0,1fr) auto var(--g);align-items:end;gap:44px 0!important}
+.insu>div:first-child{grid-column:2}
+.ins-grid{grid-column:2/4;grid-row:2;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:10px!important}
 .ins{height:84px}
-.more{grid-row:1;grid-column:2}
+.more{grid-row:1;grid-column:3;margin-left:32px}
+/* Moving logo strip; without JS or with reduced motion the static row above stays */
+.ins-grid.mq{grid-column:1/-1;display:flex!important;gap:0!important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq .ins-track{display:flex;flex:none;gap:28px;padding-right:28px;animation:strip 75s linear infinite}
+.mq:hover .ins-track{animation-play-state:paused}
+.mq .ins{flex:none;width:236px;height:136px;padding:28px 36px;border-radius:14px}
 .about{padding:104px var(--g)!important;display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:clamp(48px,6vw,88px)!important;row-gap:20px}
 .about>img{grid-row:1/-1;height:500px!important;border-radius:22px!important}
 .about>div{grid-row:2;grid-column:2;gap:16px!important}
@@ -122,6 +129,7 @@ body{background:#F6F3EC}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.loc{background:rgba(246,243,236,.9)}}
 .dot{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#A8481E;animation:blink 1.4s ease-in-out infinite}
 .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#A8481E;animation:dotping 1.4s ease-out infinite}
+@keyframes strip{to{transform:translateX(-100%)}}
 @keyframes dotping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.6);opacity:0}}
 @media(prefers-reduced-motion:reduce){.dot,.dot::after{animation:none}}
 @media(max-width:899px){.hd-call{width:auto!important;padding:0 14px 0 12px;gap:6px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}.hd-call svg{width:18px;height:18px}}
@@ -196,6 +204,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 <p style="margin: 0; color: #4C5243">Contact our team and we’ll verify your benefits before you start.</p>
 </div>
 <div class="ins-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div class="ins-track">
 <div class="ins"><img src="https://sanctuarymh.com/_next/static/media/anthem.9f9e33be.png" alt="Anthem" loading="lazy"></div>
 <div class="ins"><img src="https://sanctuarymh.com/_next/static/media/beacon.f016f4ab.png" alt="Beacon" loading="lazy"></div>
 <div class="ins"><img src="https://sanctuarymh.com/_next/static/media/blue-cross-blue-shield.1cd87a8b.png" alt="Blue Cross Blue Shield" loading="lazy"></div>
@@ -205,6 +214,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 <div class="ins"><img src="https://sanctuarymh.com/_next/static/media/multiplan.b93b0980.png" alt="MultiPlan" loading="lazy"></div>
 <div class="ins"><img src="https://sanctuarymh.com/_next/static/media/three-rivers.69f705a5.png" alt="Three Rivers" loading="lazy"></div>
 <div class="ins"><img src="https://sanctuarymh.com/_next/static/media/value-options.61c1d710.png" alt="ValueOptions" loading="lazy"></div>
+</div>
 </div>
 <a class="more" href="#callback" style="font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 44px">Verify my benefits <span aria-hidden="true">→</span></a>
 </section>
@@ -359,10 +369,23 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 </script>
 <script>
 (function(){
+  // desktop logo strip: repeat the logos so the loop has no gap
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var strip=document.querySelector('.ins-grid'),track=strip.querySelector('.ins-track');
+  for(var i=0;i<2;i++){
+    var copy=track.cloneNode(true);
+    copy.classList.add('copy');
+    copy.setAttribute('aria-hidden','true');
+    strip.append(copy);
+  }
+  strip.classList.add('mq');
+  if(matchMedia('(min-width:900px)').matches)strip.querySelectorAll('img').forEach(function(img){img.loading='eager'});
+})();
+(function(){
   var root=document.documentElement;
   if(!root.classList.contains('anim'))return;
   var pics='.about>img,.fac>img';
-  var items='.hs>a,.hero-media>div,.hero-copy>p,.cta>a,.gr,.insu>div:first-child>:not(h2),.ins,.more,.about>div>:not(h2),.about>a,.levels>div:first-child>:not(h2),.lv-list>.row,.treat>div:first-child>:not(h2),.treat>div:nth-child(2)>a,.treat>a,.why-list>div,.cb form,.fac>div:first-child>:not(h2),.fac>a,.stats';
+  var items='.hs>a,.hero-media>div,.hero-copy>p,.cta>a,.gr,.insu>div:first-child>:not(h2),'+(matchMedia('(min-width:900px)').matches?'.ins-grid':'.ins')+',.more,.about>div>:not(h2),.about>a,.levels>div:first-child>:not(h2),.lv-list>.row,.treat>div:first-child>:not(h2),.treat>div:nth-child(2)>a,.treat>a,.why-list>div,.cb form,.fac>div:first-child>:not(h2),.fac>a,.stats';
   var groups=new Map();
   document.querySelectorAll('.page h1,.page h2,'+pics+','+items).forEach(function(el){
     var targets=[el];
