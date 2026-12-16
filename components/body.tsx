@@ -78,7 +78,12 @@ export function Column({ nodes, light }: { nodes: Node[]; light?: boolean }) {
       const run = [n];
       while (isProse(nodes[i + 1])) run.push(nodes[++i]);
       out.push(<Prose key={i} nodes={run} />);
-    } else if (n.t === "accordion") out.push(<Accordion key={i} items={n.items} light={light} />);
+    } else if (n.t === "accordion") {
+      // neighbouring lists read as one, with a single line between rows
+      const items = [...n.items];
+      for (let next = nodes[i + 1]; next?.t === "accordion"; next = nodes[++i + 1]) items.push(...next.items);
+      out.push(<Accordion key={i} items={items} light={light} />);
+    }
     else if (n.t === "tags") out.push(<div key={i} data-rv><RowLinks items={n.items} light={light} /></div>);
     else if (n.t === "video")
       out.push(<iframe key={i} src={`https://www.youtube-nocookie.com/embed/${n.id}?rel=0`} title="Video tour" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" className="aspect-video w-full rounded-[18px] bg-night" />);
