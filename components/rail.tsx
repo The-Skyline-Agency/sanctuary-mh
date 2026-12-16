@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Chevron } from "./icons";
 
-/* Sideways card row: title and arrows above, swipe on touch, drag with the mouse */
+/* Sideways card row: swipe on touch, drag with the mouse, with a scroll line and arrows below */
 export function Rail({ label, head, children, light }: { label: string; head?: ReactNode; children: ReactNode; light?: boolean }) {
   const row = useRef<HTMLDivElement>(null);
+  const thumb = useRef<HTMLSpanElement>(null);
   const drag = useRef<{ x: number; left: number; lastX: number; lastT: number; speed: number; moved: boolean } | null>(null);
   const dragged = useRef(false);
   const settle = useRef(0);
@@ -14,7 +15,11 @@ export function Rail({ label, head, children, light }: { label: string; head?: R
 
   useEffect(() => {
     const el = row.current!;
-    const update = () => setAt({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+    const update = () => {
+      setAt({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+      thumb.current!.style.width = `${(el.clientWidth / el.scrollWidth) * 100}%`;
+      thumb.current!.style.left = `${(el.scrollLeft / el.scrollWidth) * 100}%`;
+    };
     const ro = new ResizeObserver(update);
     ro.observe(el);
     el.addEventListener("scroll", update, { passive: true });
@@ -67,19 +72,25 @@ export function Rail({ label, head, children, light }: { label: string; head?: R
     settle.current = window.setTimeout(() => { el.style.scrollSnapType = ""; }, 900);
   };
 
+  /* The line works like a scrollbar: press or drag anywhere on it */
+  const seek = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.type === "pointerdown") e.currentTarget.setPointerCapture(e.pointerId);
+    else if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
+    const el = row.current!;
+    const box = e.currentTarget.getBoundingClientRect();
+    clearTimeout(settle.current);
+    el.style.scrollSnapType = "none";
+    el.scrollLeft = ((e.clientX - box.left) / box.width) * el.scrollWidth - el.clientWidth / 2;
+  };
+  const release = () => { row.current!.style.scrollSnapType = ""; };
+
   const fits = at.start && at.end;
   const arrow = `flex size-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] transition-[opacity,border-color] disabled:cursor-default disabled:opacity-35 ${light ? "border-white/40 text-white enabled:hover:border-white" : "border-edge text-ink enabled:hover:border-ink"}`;
   const hand = fits ? "" : grabbing ? "cursor-grabbing [&_a]:cursor-grabbing" : "cursor-grab [&_a]:cursor-grab";
 
   return (
     <div role="group" aria-label={label} className="flex flex-col gap-5 lg:gap-8">
-      <div className={`gutter flex items-end justify-between gap-8 ${head ? "" : "max-lg:hidden"}`}>
-        {head ?? <p className="font-serif text-[28px] leading-[1.2] font-medium">{label}</p>}
-        <div className={`hidden shrink-0 gap-2.5 ${fits ? "" : "lg:flex"}`}>
-          <button type="button" aria-label="Previous" disabled={at.start} onClick={() => move(-1)} className={arrow}><Chevron className="rotate-180" /></button>
-          <button type="button" aria-label="Next" disabled={at.end} onClick={() => move(1)} className={arrow}><Chevron /></button>
-        </div>
-      </div>
+      <div className={`gutter ${head ? "" : "max-lg:hidden"}`}>{head ?? <p className="font-serif text-[28px] leading-[1.2] font-medium">{label}</p>}</div>
       <div
         ref={row}
         onPointerDown={down}
@@ -97,6 +108,17 @@ export function Rail({ label, head, children, light }: { label: string; head?: R
         className={`gutter no-bar relative flex snap-x snap-proximity scroll-px-(--g) gap-3 overflow-x-auto select-none lg:gap-5 ${hand}`}
       >
         {children}
+      </div>
+      <div className={`gutter flex items-center gap-8 ${fits ? "hidden" : ""}`}>
+        <div aria-hidden onPointerDown={seek} onPointerMove={seek} onPointerUp={release} onPointerCancel={release} className="group flex h-6 flex-1 cursor-pointer touch-none items-center">
+          <div className={`relative h-[3px] w-full rounded-full ${light ? "bg-white/20" : "bg-line"}`}>
+            <span ref={thumb} className={`absolute inset-y-0 rounded-full transition-colors ${light ? "bg-white" : "bg-clay group-hover:bg-clay-deep"}`} />
+          </div>
+        </div>
+        <div className="hidden shrink-0 gap-2.5 lg:flex">
+          <button type="button" aria-label="Previous" disabled={at.start} onClick={() => move(-1)} className={arrow}><Chevron className="rotate-180" /></button>
+          <button type="button" aria-label="Next" disabled={at.end} onClick={() => move(1)} className={arrow}><Chevron /></button>
+        </div>
       </div>
     </div>
   );

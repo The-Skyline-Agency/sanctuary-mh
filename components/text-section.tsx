@@ -40,7 +40,7 @@ export function TextSection({ block, tone, flip, current, shown }: Props) {
   const first = parts[0] && !parts[0].wide ? parts.shift() : undefined;
   const nodes = first && !first.wide ? first.nodes : [];
 
-  // nothing beside the title: it takes the full width, and shares its line with the arrows of a card row
+  // nothing beside the title: it takes the full width
   const alone = !photo && nodes.length === 0 && <Heading eyebrow={block.eyebrow} title={block.title} light={light} className={`max-lg:[&_h2]:text-[30px] ${parts[0]?.wide ? "" : "gutter"}`} />;
 
   return (

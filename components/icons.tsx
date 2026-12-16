@@ -52,7 +52,7 @@ export function Instagram() {
 }
 
 export function Facebook() {
-  return <svg viewBox="0 0 24 24" {...line} strokeWidth={1.7} className="size-5"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z" /></svg>;
+  return <svg viewBox="0 0 24 24" {...line} fill="currentColor" strokeWidth={0.8} className="size-5"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z" /></svg>;
 }
 
 export function LinkedIn() {

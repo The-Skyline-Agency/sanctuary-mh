@@ -20,7 +20,7 @@ export function Footer() {
         <img src="/logo.svg" alt="Sanctuary Mental Health & Wellness" width={1873} height={388} loading="lazy" className="h-auto w-40 lg:w-[220px]" />
         <div className="flex gap-1 lg:-ml-3">
           {social.map(([name, href, Icon]) => (
-            <a key={name} href={href} aria-label={name} className="flex size-11 items-center justify-center hover:text-white"><Icon /></a>
+            <a key={name} href={href} aria-label={name} className="flex size-11 items-center justify-center text-white transition-opacity hover:opacity-70"><Icon /></a>
           ))}
         </div>
       </div>
