@@ -7,6 +7,7 @@ import sizesJson from "@/content/image-sizes.json";
 export type Node =
   | { t: "p" | "h3"; html: string }
   | { t: "ul" | "ol"; items: string[] }
+  | { t: "figures"; title?: string; items: { pre?: string; n?: number; text: string }[] }
   | { t: "accordion"; items: { q: string; body: Node[] }[] }
   | { t: "cards" | "links"; set: SetName }
   | { t: "tags"; items: { href: string; title: string }[] }
@@ -15,7 +16,8 @@ export type Node =
   | { t: "img"; src: string; alt: string };
 
 export type Photo = { src: string; alt: string };
-export type TextBlock = { type: "text"; eyebrow: string; title: string; green: boolean; body: Node[]; images: Photo[] };
+/* contact: closing copy shown in its own panel with a photo and buttons */
+export type TextBlock = { type: "text"; eyebrow: string; title: string; green: boolean; body: Node[]; images: Photo[]; contact?: Node[] };
 export type GalleryBlock = { type: "gallery"; eyebrow: string; title: string; body: Node[]; images: Photo[] };
 export type Block = TextBlock | GalleryBlock | { type: "why" | "insurance" | "help" | "contact" | "stats" | "callback" | "verify" | "map" };
 

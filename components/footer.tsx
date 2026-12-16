@@ -43,10 +43,10 @@ export function Footer() {
           <div>© 2026 Sanctuary Mental Health & Wellness</div>
           <Link href="/privacy-policy" className="text-[#d9dcd0] underline hover:text-white">Privacy Policy</Link>
         </div>
-        <a href="https://centricbh.com/" className="flex flex-col items-center gap-2.5 text-xs tracking-[.08em] text-[#a3a898] uppercase hover:text-white">
+        <a href="https://centricbh.com/" className="flex flex-col items-center gap-2.5 lg:flex-row lg:gap-4 text-xs tracking-[.08em] text-[#a3a898] uppercase hover:text-white">
           A Centric Behavioral Health company
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/centric.png" alt="Centric Mental Health" width={264} height={77} loading="lazy" className="h-auto w-[132px]" />
+          <img src="/centric.png" alt="Centric Mental Health" width={264} height={77} loading="lazy" className="h-auto w-[132px] lg:w-[96px]" />
         </a>
       </div>
     </footer>

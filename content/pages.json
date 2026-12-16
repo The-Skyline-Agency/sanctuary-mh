@@ -172,30 +172,50 @@
       "html": "The internet, and social media aren’t the cause of ADHD. But there are a lot of connections. Everyone, especially young adults stayed online during the pandemic."
      },
      {
-      "t": "p",
-      "html": "To put it in perspective <a href=\"https://doi.org/10.1001/jama.2018.8931\">a study</a> revealed:"
-     },
-     {
-      "t": "ul",
+      "t": "figures",
+      "title": "To put it in perspective <a href=\"https://doi.org/10.1001/jama.2018.8931\">a study</a> revealed:",
       "items": [
-       "Young people who use the internet for more than 14 online activities have a 10.5% higher increase in ADHD symptoms.",
-       "Adolescents that used half of these activities still showed a 9.5% uptick in symptoms.",
-       "Not participating in any online activities have a symptom occurrence of only 4.6%."
+       {
+        "n": 10.5,
+        "text": "higher increase in ADHD symptoms for young people who use the internet for more than 14 online activities."
+       },
+       {
+        "n": 9.5,
+        "text": "uptick in symptoms for adolescents that used half of these activities."
+       },
+       {
+        "n": 4.6,
+        "text": "symptom occurrence for those not participating in any online activities."
+       }
       ]
      },
      {
-      "t": "p",
-      "html": "The activities included:"
-     },
-     {
-      "t": "ul",
+      "t": "figures",
+      "title": "The activities included:",
       "items": [
-       "Online gaming (33.3%)",
-       "Interacting or browsing social media (53.5%)",
-       "Messaging and video chatting (52.1%)",
-       "Online shopping",
-       "Reading blogs or forums",
-       "Streaming or downloading music (38.5%), shows, or movies (25.2%)"
+       {
+        "n": 53.5,
+        "text": "Interacting or browsing social media"
+       },
+       {
+        "n": 52.1,
+        "text": "Messaging and video chatting"
+       },
+       {
+        "n": 38.5,
+        "text": "Streaming or downloading music"
+       },
+       {
+        "n": 33.3,
+        "text": "Online gaming"
+       },
+       {
+        "n": 25.2,
+        "text": "Streaming or downloading shows or movies"
+       },
+       {
+        "text": "Online shopping, and reading blogs or forums"
+       }
       ]
      },
      {
@@ -220,11 +240,20 @@
       "html": "In 2017, over half of young adults (60%) admitted to abusing stimulants that weren’t theirs. Young adults ages 18-25 have the highest risk of abusing prescription drugs. 14.4% reported they used a medication not prescribed to them in 2021. A knee-jerk reaction is to point the finger at young adults. But the prevalence of adults obtaining prescriptions shines a different light:"
      },
      {
-      "t": "ul",
+      "t": "figures",
       "items": [
-       "From 2019-2021, Adderall prescriptions increased by <a href=\"https://www.bloomberg.com/news/articles/2022-08-02/teva-facing-adderall-supply-disruptions-as-demand-soars\">16%</a>. This reached $41 million.",
-       "During 2019-2020, Adderall prescriptions for adults ages 22-44 ramped up 7.4%.",
-       "If that wasn’t enough of a strain on supply, this amount doubled (15.1%) from 2020-2021."
+       {
+        "n": 16,
+        "text": "<a href=\"https://www.bloomberg.com/news/articles/2022-08-02/teva-facing-adderall-supply-disruptions-as-demand-soars\">increase in Adderall prescriptions</a> from 2019-2021. This reached $41 million."
+       },
+       {
+        "n": 7.4,
+        "text": "increase in Adderall prescriptions for adults ages 22-44 during 2019-2020."
+       },
+       {
+        "n": 15.1,
+        "text": "increase from 2020-2021, double the year before, putting even more strain on supply."
+       }
       ]
      }
     ],
@@ -233,7 +262,7 @@
    {
     "type": "text",
     "eyebrow": "",
-    "title": "Band-aid solutions don`t cut it",
+    "title": "Band-aid solutions don’t cut it",
     "green": true,
     "body": [
      {
@@ -1180,12 +1209,25 @@
       "html": "Individuals struggling with borderline personality disorder are more likely to have a second mental health disorder. Over 85% of people diagnosed with personality disorders struggle with additional mental health issues."
      },
      {
-      "t": "ul",
+      "t": "figures",
       "items": [
-       "Over 60% of people with borderline personality disorder also have an anxiety disorder.",
-       "34% of people with borderline personality disorders have mood disorders as well.",
-       "49% of people with borderline personality disorder have an impulse control disorder.",
-       "38% of people with borderline personality disorders have substance abuse disorders."
+       {
+        "pre": "Over",
+        "n": 60,
+        "text": "of people with borderline personality disorder also have an anxiety disorder."
+       },
+       {
+        "n": 34,
+        "text": "of people with borderline personality disorders have mood disorders as well."
+       },
+       {
+        "n": 49,
+        "text": "of people with borderline personality disorder have an impulse control disorder."
+       },
+       {
+        "n": 38,
+        "text": "of people with borderline personality disorders have substance abuse disorders."
+       }
       ]
      },
      {
@@ -1827,7 +1869,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about is experiencing burnout, don't wait until it severely impacts your health and well-being. Contact Sanctuary today and speak to a treatment professional."
@@ -1836,8 +1881,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward reclaiming your energy and mental well-being."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "text",
@@ -2213,7 +2257,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -2222,8 +2269,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -2535,7 +2581,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -2544,8 +2593,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -2794,7 +2842,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -2803,8 +2854,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -3161,7 +3211,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -3170,8 +3223,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -3385,7 +3437,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -3394,8 +3449,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -3652,7 +3706,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -3661,8 +3718,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -4032,7 +4088,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -4041,8 +4100,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -4559,7 +4617,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -4568,8 +4629,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -4648,12 +4708,24 @@
       "html": "It is quite common for individuals with a personality disorder to also have another mental health disorder. Eighty-five percent of those with personality disorders have co-occurring mental health disorders."
      },
      {
-      "t": "ul",
+      "t": "figures",
       "items": [
-       "52% of people with a personality disorder also have an anxiety disorder.",
-       "24% of people with personality disorders have mood disorders as well.",
-       "23% of people with a personality disorder have an impulse control disorder.",
-       "23% of people with personality disorders have substance abuse disorders."
+       {
+        "n": 52,
+        "text": "of people with a personality disorder also have an anxiety disorder."
+       },
+       {
+        "n": 24,
+        "text": "of people with personality disorders have mood disorders as well."
+       },
+       {
+        "n": 23,
+        "text": "of people with a personality disorder have an impulse control disorder."
+       },
+       {
+        "n": 23,
+        "text": "of people with personality disorders have substance abuse disorders."
+       }
       ]
      },
      {
@@ -5242,7 +5314,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don't wait, contact Sanctuary today and speak to a treatment professional."
@@ -5251,8 +5326,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -5639,7 +5713,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about needs support with nutrition and mental health, don't wait. Contact Sanctuary today and speak to a treatment professional."
@@ -5648,8 +5725,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "text",
@@ -6119,7 +6195,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -6128,8 +6207,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -6417,7 +6495,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -6426,8 +6507,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -6687,7 +6767,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -6696,8 +6779,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -7253,7 +7335,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don't wait, contact Sanctuary today and speak to a treatment professional."
@@ -7262,8 +7347,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -7510,7 +7594,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -7519,8 +7606,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -7956,7 +8042,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about is struggling with social media use and its impact on mental health, don't wait. Contact Sanctuary today and speak to a treatment professional."
@@ -7965,8 +8054,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier relationship with digital media and improved mental well-being."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "text",
@@ -8498,7 +8586,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don't wait, contact Sanctuary today and speak to a treatment professional."
@@ -8507,8 +8598,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -8717,7 +8807,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -8726,8 +8819,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -9060,7 +9152,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -9069,8 +9164,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -9292,7 +9386,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -9301,8 +9398,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -9773,7 +9869,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don't wait, contact Sanctuary today and speak to a treatment professional."
@@ -9782,8 +9881,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -10349,7 +10447,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don’t wait, contact Sanctuary today and speak to a treatment professional."
@@ -10358,8 +10459,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"
@@ -10869,7 +10969,10 @@
      {
       "t": "cards",
       "set": "treatment"
-     },
+     }
+    ],
+    "images": [],
+    "contact": [
      {
       "t": "p",
       "html": "If you or someone you care about in the Florida area needs mental health treatment, don't wait, contact Sanctuary today and speak to a treatment professional."
@@ -10878,8 +10981,7 @@
       "t": "p",
       "html": "Reach out today and take the first step toward a healthier mind, body, and lifestyle state. Call us today for a free and completely confidential assessment."
      }
-    ],
-    "images": []
+    ]
    },
    {
     "type": "contact"

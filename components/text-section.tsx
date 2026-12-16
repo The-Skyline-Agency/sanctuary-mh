@@ -1,6 +1,7 @@
-import type { SetName, TextBlock } from "@/lib/content";
+import type { Node, SetName, TextBlock } from "@/lib/content";
 import { CardRail, Column, splitBody } from "./body";
-import { Bloom } from "./icons";
+import { PHONE, TEL } from "@/lib/site";
+import { Bloom, Phone } from "./icons";
 import { Photo } from "./photo";
 import { Heading } from "./sections";
 
@@ -8,6 +9,27 @@ type Props = { block: TextBlock; tone: "white" | "sand" | "moss"; flip: boolean;
 
 const bg = { white: "bg-white", sand: "bg-sand", moss: "on-moss relative isolate overflow-clip bg-moss text-white" };
 const two = "gutter grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-[clamp(48px,6vw,96px)]";
+
+/* Closing copy in a panel of its own, with a photo and ways to get in touch */
+function ContactPanel({ nodes, sand }: { nodes: Node[]; sand: boolean }) {
+  return (
+    <div className="gutter lg:pt-6">
+      <div data-rv className={`grid overflow-hidden rounded-[18px] lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:rounded-[22px] ${sand ? "bg-sand" : "border border-line bg-white"}`}>
+        <div className="flex flex-col gap-5 px-5 py-8 sm:p-8 lg:gap-7 lg:p-[clamp(40px,4.4vw,64px)]">
+          <h2 className="h2 h2-long">Don’t wait to get help</h2>
+          <Column nodes={nodes} />
+          <div className="flex flex-col gap-2.5 sm:flex-row lg:flex-col lg:gap-3 xl:flex-row">
+            <a href={TEL} className="btn-clay h-14"><Phone />Call {PHONE}</a>
+            <a href="#callback" className="btn-line h-14">Request a callback</a>
+          </div>
+        </div>
+        <div className="h-[240px] max-lg:order-first sm:h-[340px] lg:relative lg:h-auto">
+          <Photo src="/images/women-talking.webp" alt="Woman smiling during a conversation with a counselor" sizes="(min-width: 900px) 580px, 100vw" className="h-full w-full lg:absolute lg:inset-0" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /* A heading with its copy. Layout follows the content: beside a photo, or heading left and copy right. */
 export function TextSection({ block, tone, flip, current, shown }: Props) {
@@ -33,6 +55,9 @@ export function TextSection({ block, tone, flip, current, shown }: Props) {
             <Column nodes={nodes} light={light} />
           </div>
         </div>
+      ) : nodes.length === 0 ? (
+        // nothing beside the title, so it takes the full width
+        <Heading eyebrow={block.eyebrow} title={block.title} light={light} className="gutter max-lg:[&_h2]:text-[30px]" />
       ) : (
         <div className={two}>
           <Heading eyebrow={block.eyebrow} title={block.title} light={light} className="lg:sticky lg:top-[116px] lg:self-start" />
@@ -46,6 +71,7 @@ export function TextSection({ block, tone, flip, current, shown }: Props) {
           <div key={i} className={two}><div className="max-lg:hidden" /><Column nodes={p.nodes} light={light} /></div>
         ),
       )}
+      {block.contact && <ContactPanel nodes={block.contact} sand={tone === "white"} />}
     </section>
   );
 }

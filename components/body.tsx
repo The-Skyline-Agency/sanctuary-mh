@@ -55,30 +55,29 @@ function Accordion({ items, light }: { items: { q: string; body: Node[] }[]; lig
   );
 }
 
-/* A list where every item opens with a percentage ("Over 60% of people...") reads better as figures */
-const figure = /^(Over )?(\d+(?:\.\d+)?)% (of .+)$/;
-const isFigures = (n?: Node) => n?.t === "ul" && n.items.length > 1 && n.items.every((html) => figure.test(html));
-
-function Figures({ items, light }: { items: string[]; light?: boolean }) {
+/* Percentages as cards: a large figure with its description below. Sets of three sit three across. */
+function Figures({ title, items, light }: { title?: string; items: { pre?: string; n?: number; text: string }[]; light?: boolean }) {
+  const three = items.length % 3 === 0;
+  const odd = items.length % 2 === 1 ? "lg:max-xl:last:col-span-2" : "";
   return (
-    <ul className="grid gap-3 sm:grid-cols-2 lg:gap-4">
-      {items.map((html) => {
-        const [, over, n, text] = html.match(figure)!;
-        return (
-          <li key={html} data-rv className={`flex flex-col gap-2.5 rounded-[18px] border p-5 lg:gap-3 lg:p-7 ${light ? "border-white/20 bg-white/10" : "border-line bg-[#fbf9f4]"}`}>
-            <span className={`flex items-baseline gap-2 font-serif text-[48px] leading-none font-medium lg:text-[60px] ${light ? "text-peach" : "text-clay"}`}>
-              {over && <span className="text-[20px] lg:text-[24px]">{over.trim()}</span>}
-              <span><span data-count={n}>{n}</span>%</span>
+    <div className="flex flex-col gap-4 lg:gap-5">
+      {title && <h3 data-rv className={`font-serif text-[22px] leading-[1.3] font-medium lg:text-[26px] [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 ${light ? "" : "text-ink [&_a]:text-clay"}`} dangerouslySetInnerHTML={{ __html: title }} />}
+      <ul className={`grid gap-3 lg:gap-4 ${three ? "sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3" : "sm:grid-cols-2"}`}>
+        {items.map((it) => (
+          <li key={it.text} data-rv className={`flex flex-col gap-2.5 rounded-[18px] border p-5 lg:gap-3 ${three ? `lg:p-6 ${odd}` : "lg:p-7"} ${light ? "border-white/20 bg-white/10" : "border-line bg-[#fbf9f4]"}`}>
+            <span className={`flex items-baseline gap-2 font-serif text-[48px] leading-none font-medium ${three ? "sm:text-[42px] lg:text-[46px]" : "lg:text-[60px]"} ${light ? "text-peach" : "text-clay"}`}>
+              {it.pre && <span className="text-[20px] lg:text-[24px]">{it.pre}</span>}
+              {it.n === undefined ? "Also" : <span><span data-count={it.n}>{it.n}</span>%</span>}
             </span>
-            <span className={`leading-[1.5] lg:text-[17px] ${light ? "" : "text-soft"}`} dangerouslySetInnerHTML={{ __html: text }} />
+            <span className={`leading-[1.5] [&_a]:underline [&_a]:decoration-1 [&_a]:underline-offset-4 ${three ? "" : "lg:text-[17px]"} ${light ? "text-[#e4e7dc] [&_a]:text-white" : "text-soft [&_a]:text-clay"}`} dangerouslySetInnerHTML={{ __html: it.text }} />
           </li>
-        );
-      })}
-    </ul>
+        ))}
+      </ul>
+    </div>
   );
 }
 
-const isProse = (n?: Node) => !isFigures(n) && (n?.t === "p" || n?.t === "h3" || n?.t === "ul" || n?.t === "ol");
+const isProse = (n?: Node) => n?.t === "p" || n?.t === "h3" || n?.t === "ul" || n?.t === "ol";
 
 /* Splits a body into column content and full-width card rows, keeping the original order */
 export function splitBody(nodes: Node[]) {
@@ -101,7 +100,7 @@ export function Column({ nodes, light }: { nodes: Node[]; light?: boolean }) {
       const run = [n];
       while (isProse(nodes[i + 1])) run.push(nodes[++i]);
       out.push(<Prose key={i} nodes={run} />);
-    } else if (n.t === "ul") out.push(<Figures key={i} items={n.items} light={light} />);
+    } else if (n.t === "figures") out.push(<Figures key={i} title={n.title} items={n.items} light={light} />);
     else if (n.t === "accordion") {
       // neighbouring lists read as one, with a single line between rows
       const items = [...n.items];
