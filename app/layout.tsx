@@ -5,6 +5,7 @@ import { CallFab } from "@/components/call-fab";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import { Motion } from "@/components/motion";
+import { og } from "@/lib/metadata";
 import { nav } from "@/lib/nav";
 import { INDEXABLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -16,7 +17,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Sanctuary Mental Health & Wellness | Tennessee & Florida", template: "%s | Sanctuary Mental Health & Wellness" },
   description: "Evidence-based mental health treatment in Tennessee and Florida, including residential care in Southwest Ranches. Call (888) 387-0791.",
-  openGraph: { type: "website", siteName: "Sanctuary Mental Health & Wellness", images: ["/images/hero-exterior.webp"] },
+  openGraph: { ...og, url: "/" },
+  twitter: { card: "summary_large_image" },
   robots: INDEXABLE ? undefined : { index: false, follow: false },
 };
 export const viewport: Viewport = { themeColor: "#8b9471" };
