@@ -42,12 +42,13 @@ body{background:#F6F3EC}
 .hd-call{width:auto!important;height:48px!important;border-radius:14px!important;padding:0 18px;gap:10px;background:#A8481E!important;color:#FFFFFF!important;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
 .hd-num{display:inline}
 .hd-call:hover{background:#8F3B17!important}
-.hero{position:relative;isolation:isolate;display:flex!important;align-items:center;min-height:clamp(620px,calc(100vh - 84px),860px);padding:64px var(--g)!important;background:#15170F}
-.hero-media{position:absolute!important;inset:0;z-index:-1}
-.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,23,15,.88) 0%,rgba(21,23,15,.76) 30%,rgba(21,23,15,.46) 52%,rgba(21,23,15,0) 76%)}
+.hero{position:relative;isolation:isolate;overflow:hidden;display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-content:center;min-height:clamp(620px,calc(100vh - 84px),860px);padding:64px var(--g)!important;background:#15170F}
+.hero-media{display:contents}
+.hero-media picture{position:absolute;inset:0;z-index:-1}
+.hero-media::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(21,23,15,.88) 0%,rgba(21,23,15,.76) 30%,rgba(21,23,15,.46) 52%,rgba(21,23,15,0) 76%)}
 .hero-media img{height:100%!important;position:absolute;inset:0;object-position:60% 42%}
-.hero-media>div{z-index:1;left:auto!important;right:max(var(--g),116px);bottom:36px!important;font-size:14px!important;padding:9px 16px!important}
-.hero-copy{padding:0!important;gap:24px!important;width:min(540px,50%);color:#FFFFFF}
+.hero-media>div{position:static!important;grid-area:1/2;align-self:end;height:60px;border-radius:12px!important;font-size:15px!important;padding:0 20px!important;gap:10px!important;white-space:nowrap}
+.hero-copy{grid-area:1/1;padding:0!important;gap:24px!important;width:min(540px,100%);color:#FFFFFF}
 .hero h1{font-size:clamp(52px,5.6vw,80px)!important;line-height:1.02!important;letter-spacing:-.02em!important}
 .hero-copy>p{font-size:19px!important;color:#EEF0E8!important}
 .cta>a:nth-child(2){background:#F6F3EC;border-color:#F6F3EC!important}
@@ -117,8 +118,8 @@ body{background:#F6F3EC}
 }
 @media(min-width:900px) and (max-width:999px){.hd .lg{width:136px!important}.nav{gap:16px}.nav a{font-size:14px}.hd-call{padding:0 14px;font-size:14px!important}}
 @media(min-width:900px) and (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-/* Mobile: the floating button waits until the hero call button has scrolled away */
-@media(max-width:899px){.fab{transition:opacity .3s,transform .3s,visibility .3s}.fab.wait{opacity:0;visibility:hidden;transform:scale(.8)}}
+/* Mobile and short windows: the floating button waits until the hero call button has scrolled away */
+@media(max-width:899px),(max-height:720px){.fab{transition:opacity .3s,transform .3s,visibility .3s}.fab.wait{opacity:0;visibility:hidden;transform:scale(.8)}}
 /* Entrance animations: only active when the script below is running and motion is allowed */
 .hero-media{overflow:hidden}
 .anim:not(.ready) .hero-copy{opacity:0}
