@@ -1,0 +1,170 @@
+{
+ "conditions": [
+  {
+   "href": "/conditions/anxiety",
+   "img": "/images/woman-crying.webp",
+   "title": "Anxiety",
+   "desc": "Anxiety disorders are characterized by feelings of anxiety, fear, and worry that is not related to any particular source or event."
+  },
+  {
+   "href": "/conditions/adhd-resource-guide",
+   "img": "/images/woman-stressed-with-kids.webp",
+   "title": "ADHD",
+   "desc": "Struggling to stay focused, organized, or manage impulses? ADHD might be the culprit. It affects every aspect of life, from work to relationships."
+  },
+  {
+   "href": "/conditions/depression",
+   "img": "/images/depressed-woman.webp",
+   "title": "Depression",
+   "desc": "Depression is the most common disorder, and it can inhibit your ability to function on a daily basis."
+  },
+  {
+   "href": "/conditions/bipolar-disorder",
+   "img": "/images/man-hiding-his-face.webp",
+   "title": "Bipolar Disorder",
+   "desc": "There are over three million cases of bipolar disorder. Bipolar disorder is a chronic mental health issue which means it lasts forever."
+  },
+  {
+   "href": "/conditions/ptsd-trauma",
+   "img": "/images/people-talking.webp",
+   "title": "PTSD & Trauma",
+   "desc": "Post-traumatic stress disorder happens after an individual experiences or witnesses a terrifying event."
+  },
+  {
+   "href": "/conditions/mood-disorders",
+   "img": "/images/woman-worried.webp",
+   "title": "Mood Disorders",
+   "desc": "Mood disorders are a category of mental health conditions that significantly affect an individual’s mood."
+  },
+  {
+   "href": "/conditions/borderline-personality-disorder",
+   "img": "/images/insecurity.webp",
+   "title": "Borderline Personality Disorders",
+   "desc": "Feeling like emotions are on a rollercoaster? Borderline Personality Disorder can make relationships and daily life feel like a constant challenge."
+  },
+  {
+   "href": "/conditions/personality-disorders",
+   "img": "/images/man-crying.webp",
+   "title": "Personality Disorders",
+   "desc": "Personality disorders are mental health conditions that involve long-lasting and disruptive patterns of thought and behavior."
+  },
+  {
+   "href": "/conditions/process-addictions",
+   "img": "/images/group-support-raising-hand.webp",
+   "title": "Process Addictions",
+   "desc": "Process addictions are defined as mental health disorders where individuals have compulsive behaviors they cannot control."
+  },
+  {
+   "href": "/conditions/thought-disorders",
+   "img": "/images/sad-old-lady.webp",
+   "title": "Thought Disorders",
+   "desc": "Thought disorders are mental health issues that impede your ability to create or communicate with logical thoughts and sentences."
+  },
+  {
+   "href": "/conditions/mental-health",
+   "img": "/images/holding-hand-in-support.webp",
+   "title": "Mental Health",
+   "desc": "Seeking support for your mental well-being? At Sanctuary Mental Health & Wellness, we understand the importance of holistic care."
+  }
+ ],
+ "therapies": [
+  {
+   "href": "/how-we-help/cognitive-behavioral-therapy",
+   "img": "/images/man-ashamed.webp",
+   "title": "Cognitive Behavioral Therapy",
+   "desc": "With Sanctuary Mental Health & Wellness, we specialize in cognitive behavioral therapy for all mental health disorders."
+  },
+  {
+   "href": "/how-we-help/dialectical-behavioral-therapy",
+   "img": "/images/sharing-emotions.webp",
+   "title": "Dialectical Behavioral Therapy",
+   "desc": "Dialectical behavioral therapy works best for personality disorders and other conditions where clients struggle with emotional regulation and…"
+  },
+  {
+   "href": "/how-we-help/emdr",
+   "img": "/images/eye-movement.webp",
+   "title": "EMDR",
+   "desc": "EMDR therapy is the best therapy for PTSD, though it can be used for other disorders."
+  },
+  {
+   "href": "/how-we-help/experiential-therapies",
+   "img": "/images/yoga-man.webp",
+   "title": "Experiential Therapies",
+   "desc": "At Sanctuary Mental Health & Wellness, we offer many experiential mental health therapies."
+  },
+  {
+   "href": "/how-we-help/individual-counseling",
+   "img": "/images/man-talking-to-a-woman.webp",
+   "title": "Individual Counseling",
+   "desc": "Individual counseling is a cornerstone for Tennessee mental health therapy."
+  },
+  {
+   "href": "/how-we-help/medication-management",
+   "img": "/images/medication.webp",
+   "title": "Medication Management",
+   "desc": "For some conditions, medication is required to manage short or long-term symptoms."
+  },
+  {
+   "href": "/how-we-help/mindfulness-and-meditation",
+   "img": "/images/healing.webp",
+   "title": "Mindfulness & Meditation",
+   "desc": "Mindfulness and meditation are mental health therapies to teach you how to sit with discomfort."
+  },
+  {
+   "href": "/how-we-help/motivational-interviewing",
+   "img": "/images/women-talking.webp",
+   "title": "Motivational Interviewing",
+   "desc": "Motivational interviewing is a client-centered form of counseling that helps you make positive behavioral changes."
+  },
+  {
+   "href": "/how-we-help/psychological-evaluations",
+   "img": "/images/woman-laptop.webp",
+   "title": "Psychological Evaluations",
+   "desc": "Unsure of what Tennessee mental health therapy will work best?"
+  }
+ ],
+ "treatment": [
+  {
+   "href": "/treatment/inpatient-florida",
+   "img": "/images/man-talking-to-a-woman.webp",
+   "title": "Residential Inpatient",
+   "desc": "Our inpatient mental health treatment program in Southwest Ranches, Florida offers 24/7 compassionate care in a peaceful, home-like setting."
+  },
+  {
+   "href": "/treatment/partial-hospitalization",
+   "img": "/images/support-group.webp",
+   "title": "Partial Hospitalization",
+   "desc": "Partial hospitalization programs are a viable alternative to residential programs. At Sanctuary Wellness, we offer three levels of care."
+  },
+  {
+   "href": "/treatment/sober-living",
+   "img": "/images/01-e936.webp",
+   "title": "Sober Living Tennessee",
+   "desc": "Our network of Accredited Tennessee Sober living facilities provides structured support and community in a peaceful, home-like environment."
+  },
+  {
+   "href": "/treatment/sober-living-FL",
+   "img": "/images/living-room-1.webp",
+   "title": "Sober Living Florida",
+   "desc": "Our network of Accredited Florida Sober living facilities offers a supportive transition to independent living in the heart of South Florida."
+  },
+  {
+   "href": "/treatment/intensive-outpatient",
+   "img": "/images/sunset.webp",
+   "title": "Intensive Outpatient",
+   "desc": "Intensive outpatient programs are the next level in outpatient care."
+  },
+  {
+   "href": "/treatment/outpatient",
+   "img": "/images/therapy.webp",
+   "title": "Outpatient",
+   "desc": "The lowest level of care is a traditional outpatient plan. This is intended to be your final step as you transition back to your daily life."
+  },
+  {
+   "href": "/treatment/case-management",
+   "img": "/images/therapist.webp",
+   "title": "Case Management",
+   "desc": "Case management services have been proven effective in ensuring people with mental health disorders remain in contact with their psychiatric…"
+  }
+ ]
+}
