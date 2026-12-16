@@ -330,52 +330,69 @@
       "html": "Adderall is one of the most popular <a href=\"https://d393uh8gb46l22.cloudfront.net/wp-content/uploads/2020/02/ADHD-Medications-Approved-by-FDA-2.23.pdf\">FDA-approved ADHD</a> medications. It treats attention-deficit hyperactivity disorder (ADHD) in kids and adults. About <a href=\"https://chadd.org/for-professionals/trends-in-stimulant-prescription-fills-among-commercially-insured-children-and-adults-united-states-2016-2021/\">2.5 million</a> individuals take the generic form of Adderall in the U.S. By the way, it’s not a childhood disorder. More on that is coming up."
      },
      {
-      "t": "p",
-      "html": "<strong>ADHD Defined</strong>"
-     },
-     {
-      "t": "p",
-      "html": "ADHD is a neurodevelopmental disorder. This is a condition that changes how your brain functions. It affects around 11% of kids in the U.S. It also continues into adulthood for <a href=\"https://chadd.org/adhd-weekly/grow-out-of-adhd-not-likely/#:~:text=%E2%80%9CChildren%20diagnosed%20with%20ADHD%20are,of%20cases%20diagnosed%20in%20childhood.\">50 to 86%</a> of individuals."
-     },
-     {
-      "t": "p",
-      "html": "ADHD causes problems with:"
-     },
-     {
-      "t": "ul",
+      "t": "accordion",
       "items": [
-       "Paying attention and staying on task",
-       "Struggling to control impulsive behavior",
-       "Extra high energy levels that don’t stop"
+       {
+        "q": "ADHD Defined",
+        "body": [
+         {
+          "t": "p",
+          "html": "ADHD is a neurodevelopmental disorder. This is a condition that changes how your brain functions. It affects around 11% of kids in the U.S. It also continues into adulthood for <a href=\"https://chadd.org/adhd-weekly/grow-out-of-adhd-not-likely/#:~:text=%E2%80%9CChildren%20diagnosed%20with%20ADHD%20are,of%20cases%20diagnosed%20in%20childhood.\">50 to 86%</a> of individuals."
+         },
+         {
+          "t": "p",
+          "html": "ADHD causes problems with:"
+         },
+         {
+          "t": "ul",
+          "items": [
+           "Paying attention and staying on task",
+           "Struggling to control impulsive behavior",
+           "Extra high energy levels that don’t stop"
+          ]
+         },
+         {
+          "t": "p",
+          "html": "The ADHD alarm signals when these behaviors are inappropriate for someone's age. Anyone can get chatty and drift into a daydream. Or forget their grocery list. When these symptoms start interfering with daily life means it's time to talk to your doctor."
+         }
+        ]
+       },
+       {
+        "q": "Forums, Groups, Community",
+        "body": [
+         {
+          "t": "p",
+          "html": "Engage in community with folks who relate and share their experiences."
+         },
+         {
+          "t": "ul",
+          "items": [
+           "<a href=\"https://www.facebook.com/groups/adultadhdsupport/\">Adult ADHD Support</a>",
+           "<a href=\"https://www.facebook.com/groups/596779167010533/\">/r/ADHD</a>",
+           "<a href=\"https://www.facebook.com/groups/womenWithADD/\">Women with ADHD</a>",
+           "<a href=\"https://add.org/\">Attention Deficit Disorder Association (ADDA)</a>"
+          ]
+         },
+         {
+          "t": "p",
+          "html": "(ADDA) is an international nonprofit supporting adults affected by the condition. ADDA's virtual support groups focus on embracing the individuality and diversity of people with ADHD."
+         },
+         {
+          "t": "p",
+          "html": "Here's a glimpse of their options (check out the <a href=\"https://add.org/adda-virtual-programs/\">full list of virtual programs</a>):"
+         },
+         {
+          "t": "ul",
+          "items": [
+           "<a href=\"https://add.org/virtual-peer-support-group-beginners/\">Virtual peer support groups for beginners</a>",
+           "<a href=\"https://add.org/african-american-adhd-peer-support-group/\">Virtual peer support for African American/Black adults</a>",
+           "<a href=\"https://add.org/queer-women-non-binary-adhders/\">Virtual peer support groups for LGBTQ+</a>",
+           "<a href=\"https://add.org/virtual-peer-support-group-young-adult/\">Virtual peer support groups for young adults</a>"
+          ]
+         }
+        ]
+       }
       ]
-     },
-     {
-      "t": "p",
-      "html": "Engage in community with folks who relate and share their experiences."
-     },
-     {
-      "t": "p",
-      "html": "<strong>Forums, Groups, Community</strong>"
-     },
-     {
-      "t": "p",
-      "html": "<a href=\"https://www.facebook.com/groups/adultadhdsupport/\">Adult ADHD Support</a><a href=\"https://www.facebook.com/groups/596779167010533/\">/r/ADHD</a><a href=\"https://www.facebook.com/groups/womenWithADD/\">Women with ADHD</a><a href=\"https://add.org/\">Attention Deficit Disorder Association (ADDA)</a>"
-     },
-     {
-      "t": "p",
-      "html": "(ADDA) is an international nonprofit supporting adults affected by the condition. ADDA's virtual support groups focus on embracing the individuality and diversity of people with ADHD."
-     },
-     {
-      "t": "p",
-      "html": "Here's a glimpse of their options (check out the <a href=\"https://add.org/adda-virtual-programs/\">full list of virtual programs</a>):"
-     },
-     {
-      "t": "p",
-      "html": "<a href=\"https://add.org/virtual-peer-support-group-beginners/\">Virtual peer support groups for beginners</a><a href=\"https://add.org/african-american-adhd-peer-support-group/\">Virtual peer support for African American/Black adults</a><a href=\"https://add.org/queer-women-non-binary-adhders/\">Virtual peer support groups for LGBTQ+</a><a href=\"https://add.org/virtual-peer-support-group-young-adult/\">Virtual peer support groups for young adults</a>"
-     },
-     {
-      "t": "p",
-      "html": "The ADHD alarm signals when these behaviors are inappropriate for someone's age. Anyone can get chatty and drift into a daydream. Or forget their grocery list. When these symptoms start interfering with daily life means it's time to talk to your doctor."
      }
     ],
     "images": []
@@ -423,66 +440,100 @@
       ]
      },
      {
-      "t": "p",
-      "html": "<strong>Thriving with Treatment</strong><br><a href=\"https://docs.google.com/document/d/1rlezeSGM36Y4BsQGA47et_kb50A_ynSyRxBP1vB-_Pw/edit#heading=h.qkkl1o4t8au1\">Stimulant</a> and <a href=\"https://docs.google.com/document/d/1rlezeSGM36Y4BsQGA47et_kb50A_ynSyRxBP1vB-_Pw/edit#heading=h.2h2549e24q7p\">non-stimulant</a> medications are the two types of ADHD drug interventions. Combined with modified CBT therapy and wellness activities, you’re cooking with the right ingredients."
-     },
-     {
-      "t": "p",
-      "html": "<strong>Stimulant Treatments</strong><br>Stimulants for ADHD are <a href=\"https://www.deadiversion.usdoj.gov/schedules/\">schedule II drugs</a>. This means they are addictive and easy to abuse. There are a lot of stipulations and rules about dispensing these. These <a href=\"https://www.federalregister.gov/documents/2022/12/02/2022-26351/established-aggregate-production-quotas-for-schedule-i-and-ii-controlled-substances-and-assessment\">strict rules</a> include some ingredients in common amphetamine pills like Adderall. Once the amounts are met, no more drugs can be made for the year. There are two types of stimulant medications:"
-     },
-     {
-      "t": "ul",
+      "t": "accordion",
       "items": [
-       "<strong>Amphetamines</strong> (<a href=\"https://www.webmd.com/add-adhd/adderall-side-effects\">Adderall</a>, <a href=\"https://www.webmd.com/drugs/2/drug-148324/vyvanse+oral/details\">Vyvanse</a>, <a href=\"https://www.webmd.com/drugs/2/drug-11574/dexedrine-oral/details\">Dexedrine</a>)",
-       "<strong>Methylphenidate</strong> (<a href=\"https://www.webmd.com/drugs/2/drug-9475/ritalin-oral/details\">Ritalin</a>, <a href=\"https://www.webmd.com/drugs/2/drug-19857/concerta+oral/details\">Concerta</a>), which hold the top rank of stimulants prescribed."
+       {
+        "q": "Thriving with Treatment",
+        "body": [
+         {
+          "t": "p",
+          "html": "<a href=\"https://docs.google.com/document/d/1rlezeSGM36Y4BsQGA47et_kb50A_ynSyRxBP1vB-_Pw/edit#heading=h.qkkl1o4t8au1\">Stimulant</a> and <a href=\"https://docs.google.com/document/d/1rlezeSGM36Y4BsQGA47et_kb50A_ynSyRxBP1vB-_Pw/edit#heading=h.2h2549e24q7p\">non-stimulant</a> medications are the two types of ADHD drug interventions. Combined with modified CBT therapy and wellness activities, you’re cooking with the right ingredients."
+         }
+        ]
+       },
+       {
+        "q": "Stimulant Treatments",
+        "body": [
+         {
+          "t": "p",
+          "html": "Stimulants for ADHD are <a href=\"https://www.deadiversion.usdoj.gov/schedules/\">schedule II drugs</a>. This means they are addictive and easy to abuse. There are a lot of stipulations and rules about dispensing these. These <a href=\"https://www.federalregister.gov/documents/2022/12/02/2022-26351/established-aggregate-production-quotas-for-schedule-i-and-ii-controlled-substances-and-assessment\">strict rules</a> include some ingredients in common amphetamine pills like Adderall. Once the amounts are met, no more drugs can be made for the year. There are two types of stimulant medications:"
+         },
+         {
+          "t": "ul",
+          "items": [
+           "<strong>Amphetamines</strong> (<a href=\"https://www.webmd.com/add-adhd/adderall-side-effects\">Adderall</a>, <a href=\"https://www.webmd.com/drugs/2/drug-148324/vyvanse+oral/details\">Vyvanse</a>, <a href=\"https://www.webmd.com/drugs/2/drug-11574/dexedrine-oral/details\">Dexedrine</a>)",
+           "<strong>Methylphenidate</strong> (<a href=\"https://www.webmd.com/drugs/2/drug-9475/ritalin-oral/details\">Ritalin</a>, <a href=\"https://www.webmd.com/drugs/2/drug-19857/concerta+oral/details\">Concerta</a>), which hold the top rank of stimulants prescribed."
+          ]
+         },
+         {
+          "t": "p",
+          "html": "These fall into two main categories based on how long the effects last:"
+         },
+         {
+          "t": "ul",
+          "items": [
+           "Instant-release (IR) lasting 5-8 hours",
+           "Extended-release (XR) lasting 10-12 hours"
+          ]
+         },
+         {
+          "t": "p",
+          "html": "Stimulant meds treat ADHD symptoms in <a href=\"https://www.webmd.com/add-adhd/adhd-stimulant-therapy\">70%</a> of adults and up to 80% of children. The drugs wake up the chemicals in your brain to interact in harmony. Starting with slow and steady doses mimics how your brain produces these chemicals."
+         },
+         {
+          "t": "p",
+          "html": "DEA limitations and the flurry of adults diagnosis made the pending drought inevitable."
+         }
+        ]
+       },
+       {
+        "q": "Non-stimulants and Alternatives for ADHD",
+        "body": [
+         {
+          "t": "p",
+          "html": "The anti-stimulant versions are used when stimulants aren’t doing the job or if an individual has a previous substance use disorder (SUD)."
+         },
+         {
+          "t": "p",
+          "html": "These non-addictive meds can take weeks to begin working. They can also raise the risk of suicidal ideation. The upside? They’re safer from the perils of shortage situations and cravings. Atomoxetine (Strattera) is the first non-stimulant with an advisory to watch for suicidal thoughts. Otherwise, It has a strong safety profile and mild side effects."
+         },
+         {
+          "t": "p",
+          "html": "<strong>Other brands include</strong>: <a href=\"https://www.webmd.com/drugs/2/drug-11754-24/clonidine-hcl-oral/clonidine-oral/details\">clonidine</a>, <a href=\"https://www.webmd.com/drugs/2/drug-5481-8024/guanfacine-oral/guanfacine-oral/details\">guanfacine</a>. <a href=\"https://www.medicalnewstoday.com/articles/best-nonstimulant-adhd-medication-for-adults\">Learn more about non-stimulant medications here</a>."
+         }
+        ]
+       },
+       {
+        "q": "Don’t Forget Therapy",
+        "body": [
+         {
+          "t": "p",
+          "html": "Once you’re diagnosed, managing ADHD isn’t just about medication. Shortage or not, a well-rounded plan reduces the havoc of ADHD. <a href=\"https://cfah.org/adhd-statistics/#Untreated_ADHD_Statistics\">There’s a lot of ways it does this</a> and you probably don’t want these in your life."
+         },
+         {
+          "t": "p",
+          "html": "The solution? Therapy or counseling is a highly effective treatment when paired with meds. For adults, cognitive-behavior therapy (CBT) lowered symptoms by about <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2909688/\">20% in 31%</a> of the participants. CBT for ADHD works well in both individual and group settings. Add to this that 69% of adults who received ADHD meds and modified cognitive therapy showed improvement. This took their “much improved” to “very improved” levels."
+         },
+         {
+          "t": "p",
+          "html": "<a href=\"https://directory.additudemag.com/listing/guide/adhd-coaches\">Find an ADHD-specific coach here</a>.<br><a href=\"https://directory.additudemag.com/listing/guide/psychologists-therapists\">Find an ADHD-geared psychologist or therapist here</a>."
+         }
+        ]
+       },
+       {
+        "q": "Diagnosis Trends",
+        "body": [
+         {
+          "t": "p",
+          "html": "The number of people that started taking stimulants increased from <a href=\"https://www.cdc.gov/mmwr/volumes/72/wr/mm7213a1.htm#:~:text=Overall%2C%20the%20percentage%20of%20enrollees,10%25%20during%202020%E2%80%932021.\">3.6%</a> in 2016 to 4.1 in 2021. Prescription stimulant fills for females ages 15–44 and males ages 25–44 increased more than <a href=\"https://www.cdc.gov/mmwr/volumes/72/wr/pdfs/mm7213a1-H.pdf\">10%</a> from 2020-2021 (peak pandemic). Along with adults in general, females are gaining recognition. Until recent times, males led the diagnosis data."
+         },
+         {
+          "t": "p",
+          "html": "Women aged 23-49 who received an ADHD diagnosis from 2020 to 2022 <a href=\"https://www.additudemag.com/stimulants-adhd-women-cdc-study/\">nearly doubled</a>. Did females suddenly develop ADHD traits out of thin air? We can turn to societal factors to determine why ADHD is dismissed, misdiagnosed, and treated insufficiently for women. Women need <a href=\"https://chadd.org/for-adults/lifestyle-supports-for-women-with-adhd/\">lifestyle support</a> too. Does this apply to you? <a href=\"https://www.additudemag.com/self-test-adhd-symptoms-women-girls/\">Take this ADHD test for females</a>. This article outlines the <a href=\"https://www.additudemag.com/adhd-in-women-misunderstood-symptoms-treatment/\">underrepresentation of females with ADHD</a> and why this happened for so long. Follow up with this recommended read on <a href=\"https://www.additudemag.com/how-to-make-friends-adhd-women/\">How to Make Friends: Advice for Women with ADHD</a>."
+         }
+        ]
+       }
       ]
-     },
-     {
-      "t": "p",
-      "html": "These fall into two main categories based on how long the effects last:"
-     },
-     {
-      "t": "ul",
-      "items": [
-       "Instant-release (IR) lasting 5-8 hours",
-       "Extended-release (XR) lasting 10-12 hours"
-      ]
-     },
-     {
-      "t": "p",
-      "html": "Stimulant meds treat ADHD symptoms in <a href=\"https://www.webmd.com/add-adhd/adhd-stimulant-therapy\">70%</a> of adults and up to 80% of children. The drugs wake up the chemicals in your brain to interact in harmony. Starting with slow and steady doses mimics how your brain produces these chemicals."
-     },
-     {
-      "t": "p",
-      "html": "DEA limitations and the flurry of adults diagnosis made the pending drought inevitable. Non-stimulants/alternatives for ADHD. The anti-stimulant versions are used when stimulants aren’t doing the job or if an individual has a previous substance use disorder (SUD)."
-     },
-     {
-      "t": "p",
-      "html": "These non-addictive meds can take weeks to begin working. They can also raise the risk of suicidal ideation. The upside? They’re safer from the perils of shortage situations and cravings. Atomoxetine (Strattera) is the first non-stimulant with an advisory to watch for suicidal thoughts. Otherwise, It has a strong safety profile and mild side effects."
-     },
-     {
-      "t": "p",
-      "html": "<strong>Other brands include</strong>: <a href=\"https://www.webmd.com/drugs/2/drug-11754-24/clonidine-hcl-oral/clonidine-oral/details\">clonidine</a>, <a href=\"https://www.webmd.com/drugs/2/drug-5481-8024/guanfacine-oral/guanfacine-oral/details\">guanfacine</a>. <a href=\"https://www.medicalnewstoday.com/articles/best-nonstimulant-adhd-medication-for-adults\">Learn more about non-stimulant medications here</a>."
-     },
-     {
-      "t": "p",
-      "html": "Once you’re diagnosed, managing ADHD isn’t just about medication. Shortage or not, a well-rounded plan reduces the havoc of ADHD. <a href=\"https://cfah.org/adhd-statistics/#Untreated_ADHD_Statistics\">There’s a lot of ways it does this</a> and you probably don’t want these in your life."
-     },
-     {
-      "t": "p",
-      "html": "<strong>Don’t forget therapy</strong><br>The solution? Therapy or counseling is a highly effective treatment when paired with meds. For adults, cognitive-behavior therapy (CBT) lowered symptoms by about <a href=\"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2909688/\">20% in 31%</a> of the participants. CBT for ADHD works well in both individual and group settings. Add to this that 69% of adults who received ADHD meds and modified cognitive therapy showed improvement. This took their “much improved” to “very improved” levels."
-     },
-     {
-      "t": "p",
-      "html": "<a href=\"https://directory.additudemag.com/listing/guide/adhd-coaches\">Find an ADHD-specific coach here</a>.<br><a href=\"https://directory.additudemag.com/listing/guide/psychologists-therapists\">Find an ADHD-geared psychologist or therapist here</a>."
-     },
-     {
-      "t": "p",
-      "html": "<strong>Diagnosis Trends</strong><br>The number of people that started taking stimulants increased from <a href=\"https://www.cdc.gov/mmwr/volumes/72/wr/mm7213a1.htm#:~:text=Overall%2C%20the%20percentage%20of%20enrollees,10%25%20during%202020%E2%80%932021.\">3.6%</a> in 2016 to 4.1 in 2021. Prescription stimulant fills for females ages 15–44 and males ages 25–44 increased more than <a href=\"https://www.cdc.gov/mmwr/volumes/72/wr/pdfs/mm7213a1-H.pdf\">10%</a> from 2020-2021 (peak pandemic). Along with adults in general, females are gaining recognition. Until recent times, males led the diagnosis data."
-     },
-     {
-      "t": "p",
-      "html": "Women aged 23-49 who received an ADHD diagnosis from 2020 to 2022 <a href=\"https://www.additudemag.com/stimulants-adhd-women-cdc-study/\">nearly doubled</a>. Did females suddenly develop ADHD traits out of thin air? We can turn to societal factors to determine why ADHD is dismissed, misdiagnosed, and treated insufficiently for women. Women need <a href=\"https://chadd.org/for-adults/lifestyle-supports-for-women-with-adhd/\">lifestyle support</a> too. Does this apply to you? <a href=\"https://www.additudemag.com/self-test-adhd-symptoms-women-girls/\">Take this ADHD test for females</a>. This article outlines the <a href=\"https://www.additudemag.com/adhd-in-women-misunderstood-symptoms-treatment/\">underrepresentation of females with ADHD</a> and why this happened for so long. Follow up with this recommended read on <a href=\"https://www.additudemag.com/how-to-make-friends-adhd-women/\">How to Make Friends: Advice for Women with ADHD</a>."
      }
     ],
     "images": []
