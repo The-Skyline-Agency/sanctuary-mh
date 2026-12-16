@@ -135,6 +135,9 @@ body{background:#F6F3EC}
 @media(max-width:899px){.hd-call{width:auto!important;padding:0 14px 0 12px;gap:6px;font-size:15px;font-weight:600;text-decoration:none;white-space:nowrap}.hd-call svg{width:18px;height:18px}}
 @media(max-width:359px){.hd .lg{width:118px!important}}
 @media(min-width:900px){.hd-txt{display:none}}
+.chev{flex:none;display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+a:hover>.chev,a:hover>div>.chev{transform:translateX(3px)}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
 /* Mobile and short windows: the floating button waits until the hero call button has scrolled away */
 @media(max-width:899px),(max-height:720px){.fab{transition:opacity .3s,transform .3s,visibility .3s}.fab.wait{opacity:0;visibility:hidden;transform:scale(.8)}}
 /* Entrance animations: only active when the script below is running and motion is allowed */
@@ -216,7 +219,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 <div class="ins"><img src="https://sanctuarymh.com/_next/static/media/value-options.61c1d710.png" alt="ValueOptions" loading="lazy"></div>
 </div>
 </div>
-<a class="more" href="#callback" style="font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 44px">Verify my benefits <span aria-hidden="true">→</span></a>
+<a class="more" href="#callback" style="font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 44px">Verify my benefits <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 </section>
 
 <!-- About -->
@@ -227,7 +230,7 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 <h2 class="serif" style="margin: 0; font-size: 30px; line-height: 1.15; font-weight: 500">The difference in mental health care</h2>
 <p style="margin: 0; color: #4C5243">Sanctuary Wellness is a state-of-the-art mental health program that offers evidence-based treatment for mental health conditions.</p>
 </div>
-<a href="#" style="font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 44px">About us <span aria-hidden="true">→</span></a>
+<a href="#" style="font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: 6px; min-height: 44px">About us <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 </section>
 
 <!-- Levels of care -->
@@ -239,19 +242,19 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 <div class="hs" style="display: flex; gap: 12px; overflow-x: auto; padding: 0 20px">
 <a href="#" style="flex: none; width: 280px; text-decoration: none; color: #1F2219; display: flex; flex-direction: column; gap: 12px">
 <img src="https://sanctuarymh.com/_next/static/media/man-talking-to-a-woman.a8dc497d.webp" alt="Therapist with a client" style="display: block; width: 280px; height: 190px; object-fit: cover; border-radius: 16px">
-<div style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 17px">Residential Inpatient<span aria-hidden="true" style="color: #A8481E">→</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 17px">Residential Inpatient<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="color: #A8481E"><path d="M9 5l7 7-7 7"></path></svg></div>
 </a>
 <a href="#" style="flex: none; width: 280px; text-decoration: none; color: #1F2219; display: flex; flex-direction: column; gap: 12px">
 <img src="https://sanctuarymh.com/_next/static/media/support-group.96889666.webp" alt="Group therapy session" style="display: block; width: 280px; height: 190px; object-fit: cover; border-radius: 16px">
-<div style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 17px">Partial Hospitalization<span aria-hidden="true" style="color: #A8481E">→</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; font-weight: 600; font-size: 17px">Partial Hospitalization<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="color: #A8481E"><path d="M9 5l7 7-7 7"></path></svg></div>
 </a>
 </div>
 <div class="lv-list" style="padding: 8px 20px 0; display: flex; flex-direction: column">
-<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Intensive Outpatient<span aria-hidden="true" style="color: #A8481E">→</span></a>
-<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Outpatient<span aria-hidden="true" style="color: #A8481E">→</span></a>
-<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Sober Living · Florida<span aria-hidden="true" style="color: #A8481E">→</span></a>
-<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Sober Living · Tennessee<span aria-hidden="true" style="color: #A8481E">→</span></a>
-<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; border-bottom: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Case Management<span aria-hidden="true" style="color: #A8481E">→</span></a>
+<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Intensive Outpatient<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="color: #A8481E"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Outpatient<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="color: #A8481E"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Sober Living · Florida<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="color: #A8481E"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Sober Living · Tennessee<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="color: #A8481E"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a class="row" href="#" style="min-height: 56px; border-top: 1px solid #E6E1D5; border-bottom: 1px solid #E6E1D5; display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: #1F2219; font-weight: 500">Case Management<svg class="chev" viewBox="0 0 24 24" aria-hidden="true" style="color: #A8481E"><path d="M9 5l7 7-7 7"></path></svg></a>
 </div>
 </section>
 
@@ -263,16 +266,16 @@ if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduc
 <p style="margin: 0; color: #E4E7DC">Evidence-based, personalized care for a range of mental health conditions, at all of our locations.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Anxiety<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Depression<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">ADHD<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Bipolar Disorder<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">PTSD &amp; Trauma<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Mood Disorders<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Borderline Personality<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Personality Disorders<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Process Addictions<span aria-hidden="true">›</span></a>
-<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Thought Disorders<span aria-hidden="true">›</span></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Anxiety<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Depression<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">ADHD<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Bipolar Disorder<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">PTSD &amp; Trauma<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Mood Disorders<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Borderline Personality<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Personality Disorders<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Process Addictions<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#" style="min-height: 52px; padding: 0 14px; border-radius: 12px; background: rgba(255,255,255,.1); color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: space-between; font-size: 15px; font-weight: 500">Thought Disorders<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 </div>
 <a href="#" style="height: 52px; border-radius: 14px; background: #F6F3EC; color: #1F2219; display: flex; align-items: center; justify-content: center; font-weight: 600; text-decoration: none">See all conditions</a>
 </section>
