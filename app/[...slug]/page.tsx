@@ -42,7 +42,7 @@ export default async function ContentPage({ params }: Props) {
     const tone = block.green ? "moss" : white ? "white" : "sand";
     const links = block.body.find((n) => n.t === "links");
     sections.push(<TextSection key={i} block={block} tone={tone} flip={photos % 2 === 0} current={page.path} shown={shown} />);
-    if (links?.t === "links") sections.push(<div key={`links-${i}`} className={`pb-14 lg:pb-[104px] ${white ? "bg-white" : "bg-sand"}`}><LinkGrid set={links.set} /></div>);
+    if (links?.t === "links") sections.push(<div key={`links-${i}`} className={`seamless pb-14 lg:pb-[104px] ${white ? "bg-white" : "bg-sand"}`}><LinkGrid set={links.set} /></div>);
     if (block.images.length) photos++;
     if (!block.green) white = !white;
     endsWhite = tone === "white";
@@ -67,7 +67,7 @@ export default async function ContentPage({ params }: Props) {
           <div data-rv><RowLinks items={childPages(page.path)} /></div>
         </section>
       )}
-      {hasStats && <div className="gutter py-14 lg:py-[72px]"><Stats /></div>}
+      {hasStats && <div className="gutter bg-sand py-14 lg:py-[72px]"><Stats /></div>}
       {/* keeps two white sections from touching */}
       {endsWhite ? <><HelpBand /><Insurance /></> : <><Insurance /><HelpBand /></>}
     </>

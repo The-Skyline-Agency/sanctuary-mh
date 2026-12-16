@@ -126,3 +126,16 @@
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition: none !important; }
 }
+
+/* Two sections in a row with the same background: less space between them, and a divider */
+main > :is(.bg-sand:has(+ .bg-sand), .bg-white:has(+ .bg-white), .bg-moss:has(+ .bg-moss)) { padding-bottom: 40px; }
+main > :is(.bg-sand + .bg-sand, .bg-white + .bg-white, .bg-moss + .bg-moss):not(.seamless) {
+  position: relative;
+  padding-top: 40px;
+  &::before { content: ""; position: absolute; top: 0; left: var(--g); right: var(--g); height: 1px; background: #d9d3c5; }
+}
+main > .bg-moss + .bg-moss::before { background: rgb(255 255 255 / .18); }
+@media (width >= 900px) {
+  main > :is(.bg-sand:has(+ .bg-sand), .bg-white:has(+ .bg-white), .bg-moss:has(+ .bg-moss)) { padding-bottom: 60px; }
+  main > :is(.bg-sand + .bg-sand, .bg-white + .bg-white, .bg-moss + .bg-moss):not(.seamless) { padding-top: 60px; }
+}

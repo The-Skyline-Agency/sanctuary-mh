@@ -69,7 +69,7 @@ const reasons = [
 
 export function WhyAndCallback() {
   return (
-    <div className="gutter grid gap-14 py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-[clamp(48px,6vw,96px)] lg:py-[104px]">
+    <div className="gutter grid gap-14 bg-sand py-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:items-center lg:gap-[clamp(48px,6vw,96px)] lg:py-[104px]">
       <section className="flex flex-col gap-6 lg:gap-10">
         <h2 data-words className="h2">Why Sanctuary</h2>
         <div className="flex flex-col gap-[22px] lg:gap-[34px]">
