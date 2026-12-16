@@ -14,7 +14,7 @@ export function Heading({ eyebrow, title, children, light, tight, className = ""
   return (
     <div className={`flex flex-col gap-2 ${tight ? "" : "lg:gap-4"} ${className}`}>
       {eyebrow && <Eyebrow light={light}>{eyebrow}</Eyebrow>}
-      <h2 data-words className="h2">{title}</h2>
+      <h2 data-words className={`h2 ${title.length > 42 ? "h2-long" : ""}`}>{title}</h2>
       {children}
     </div>
   );

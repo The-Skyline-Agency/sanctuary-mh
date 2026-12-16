@@ -47,7 +47,7 @@ export function Intro({ eyebrow, title, body, images, children }: { eyebrow?: st
       <div className="flex flex-col gap-5 lg:gap-7">
         <div className="flex flex-col gap-2 lg:gap-4">
           {eyebrow && <p className="text-xs font-semibold tracking-[.12em] text-clay uppercase">{eyebrow}</p>}
-          <h2 className="h2">{title}</h2>
+          <h2 className={`h2 ${title.length > 42 ? "h2-long" : ""}`}>{title}</h2>
         </div>
         <Column nodes={body} />
         {children}
