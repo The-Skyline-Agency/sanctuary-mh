@@ -40,6 +40,9 @@ export function TextSection({ block, tone, flip, current, shown }: Props) {
   const first = parts[0] && !parts[0].wide ? parts.shift() : undefined;
   const nodes = first && !first.wide ? first.nodes : [];
 
+  // nothing beside the title: it takes the full width, and shares its line with the arrows of a card row
+  const alone = !photo && nodes.length === 0 && <Heading eyebrow={block.eyebrow} title={block.title} light={light} className={`max-lg:[&_h2]:text-[30px] ${parts[0]?.wide ? "" : "gutter"}`} />;
+
   return (
     <section className={`flex flex-col gap-8 py-14 lg:gap-12 lg:py-[104px] ${bg[tone]}`}>
       {light && <Bloom className="-right-24 -bottom-24 w-[300px] lg:right-auto lg:-bottom-[190px] lg:left-[calc(var(--g)-190px)] lg:w-[600px]" />}
@@ -55,9 +58,8 @@ export function TextSection({ block, tone, flip, current, shown }: Props) {
             <Column nodes={nodes} light={light} />
           </div>
         </div>
-      ) : nodes.length === 0 ? (
-        // nothing beside the title, so it takes the full width
-        <Heading eyebrow={block.eyebrow} title={block.title} light={light} className="gutter max-lg:[&_h2]:text-[30px]" />
+      ) : alone ? (
+        !parts[0]?.wide && alone
       ) : (
         <div className={two}>
           <Heading eyebrow={block.eyebrow} title={block.title} light={light} className="lg:sticky lg:top-[116px] lg:self-start" />
@@ -66,7 +68,7 @@ export function TextSection({ block, tone, flip, current, shown }: Props) {
       )}
       {parts.map((p, i) =>
         p.wide ? (
-          <CardRail key={i} set={p.set} current={current} light={light} />
+          <CardRail key={i} set={p.set} current={current} head={(i === 0 && alone) || undefined} light={light} />
         ) : (
           <div key={i} className={two}><div className="max-lg:hidden" /><Column nodes={p.nodes} light={light} /></div>
         ),

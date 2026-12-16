@@ -117,9 +117,9 @@ export function Column({ nodes, light }: { nodes: Node[]; light?: boolean }) {
   return <div className="flex min-w-0 flex-col gap-7 lg:gap-9">{out}</div>;
 }
 
-export function CardRail({ set, current, light }: { set: SetName; current: string; light?: boolean }) {
+export function CardRail({ set, current, head, light }: { set: SetName; current: string; head?: ReactNode; light?: boolean }) {
   return (
-    <Rail label={railLabel[set]} light={light}>
+    <Rail label={railLabel[set]} head={head} light={light}>
       {cards[set].filter((c) => c.href !== current).map((c) => (
         <PhotoCard key={c.href} href={c.href} img={c.img} title={c.title} className="h-[230px] w-[280px] flex-none snap-start lg:h-[360px] lg:w-[300px]" />
       ))}

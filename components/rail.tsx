@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Chevron } from "./icons";
 
-/* Sideways card row: swipe on touch, arrow buttons on desktop */
-export function Rail({ label, children, light }: { label: string; children: ReactNode; light?: boolean }) {
+/* Sideways card row: title and arrows above, swipe on touch, drag with the mouse */
+export function Rail({ label, head, children, light }: { label: string; head?: ReactNode; children: ReactNode; light?: boolean }) {
   const row = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; left: number; lastX: number; lastT: number; speed: number; moved: boolean } | null>(null);
+  const dragged = useRef(false);
+  const settle = useRef(0);
   const [at, setAt] = useState({ start: true, end: false });
+  const [grabbing, setGrabbing] = useState(false);
 
   useEffect(() => {
     const el = row.current!;
@@ -17,21 +21,82 @@ export function Rail({ label, children, light }: { label: string; children: Reac
     return () => {
       ro.disconnect();
       el.removeEventListener("scroll", update);
+      clearTimeout(settle.current);
     };
   }, []);
 
-  const move = (dir: number) => {
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    row.current!.scrollBy({ left: dir * row.current!.clientWidth * 0.7, behavior: still ? "auto" : "smooth" });
+  const behavior = () => (matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth") as ScrollBehavior;
+  const move = (dir: number) => row.current!.scrollBy({ left: dir * row.current!.clientWidth * 0.7, behavior: behavior() });
+
+  const down = (e: PointerEvent) => {
+    dragged.current = false;
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    clearTimeout(settle.current);
+    drag.current = { x: e.clientX, left: row.current!.scrollLeft, lastX: e.clientX, lastT: e.timeStamp, speed: 0, moved: false };
   };
+  const drift = (e: PointerEvent) => {
+    const d = drag.current;
+    const el = row.current!;
+    if (!d) return;
+    if (!d.moved) {
+      if (Math.abs(e.clientX - d.x) < 6) return;
+      d.moved = dragged.current = true;
+      el.setPointerCapture(e.pointerId);
+      el.style.scrollSnapType = "none";
+      setGrabbing(true);
+    }
+    const dt = e.timeStamp - d.lastT;
+    if (dt > 0) d.speed = (e.clientX - d.lastX) / dt;
+    d.lastX = e.clientX;
+    d.lastT = e.timeStamp;
+    el.scrollLeft = d.left - (e.clientX - d.x);
+  };
+  /* On release the row keeps some of its speed and comes to rest on a card */
+  const up = (e: PointerEvent) => {
+    const d = drag.current;
+    const el = row.current!;
+    drag.current = null;
+    if (!d?.moved) return;
+    setGrabbing(false);
+    const speed = e.timeStamp - d.lastT < 80 ? d.speed : 0;
+    const aim = el.scrollLeft - Math.max(-400, Math.min(400, speed * 260));
+    const pad = parseFloat(getComputedStyle(el).paddingLeft);
+    const stops = [...el.children].map((c) => (c as HTMLElement).offsetLeft - pad);
+    const left = stops.reduce((best, s) => (Math.abs(s - aim) < Math.abs(best - aim) ? s : best), stops[0] ?? 0);
+    el.scrollTo({ left, behavior: behavior() });
+    settle.current = window.setTimeout(() => { el.style.scrollSnapType = ""; }, 900);
+  };
+
+  const fits = at.start && at.end;
   const arrow = `flex size-12 cursor-pointer items-center justify-center rounded-full border-[1.5px] transition-[opacity,border-color] disabled:cursor-default disabled:opacity-35 ${light ? "border-white/40 text-white enabled:hover:border-white" : "border-edge text-ink enabled:hover:border-ink"}`;
+  const hand = fits ? "" : grabbing ? "cursor-grabbing [&_a]:cursor-grabbing" : "cursor-grab [&_a]:cursor-grab";
 
   return (
-    <div role="group" aria-label={label} className="flex flex-col gap-5">
-      <div ref={row} className="gutter no-bar relative flex snap-x snap-proximity scroll-px-(--g) gap-3 overflow-x-auto lg:gap-5">{children}</div>
-      <div className="gutter hidden justify-end gap-2.5 lg:flex">
-        <button type="button" aria-label="Previous" disabled={at.start} onClick={() => move(-1)} className={arrow}><Chevron className="rotate-180" /></button>
-        <button type="button" aria-label="Next" disabled={at.end} onClick={() => move(1)} className={arrow}><Chevron /></button>
+    <div role="group" aria-label={label} className="flex flex-col gap-5 lg:gap-8">
+      <div className={`gutter flex items-end justify-between gap-8 ${head ? "" : "max-lg:hidden"}`}>
+        {head ?? <p className="font-serif text-[28px] leading-[1.2] font-medium">{label}</p>}
+        <div className={`hidden shrink-0 gap-2.5 ${fits ? "" : "lg:flex"}`}>
+          <button type="button" aria-label="Previous" disabled={at.start} onClick={() => move(-1)} className={arrow}><Chevron className="rotate-180" /></button>
+          <button type="button" aria-label="Next" disabled={at.end} onClick={() => move(1)} className={arrow}><Chevron /></button>
+        </div>
+      </div>
+      <div
+        ref={row}
+        onPointerDown={down}
+        onPointerMove={drift}
+        onPointerUp={up}
+        onPointerCancel={up}
+        onDragStart={(e) => e.preventDefault()}
+        onClickCapture={(e) => {
+          // letting go of a drag over a card must not open it
+          if (!dragged.current) return;
+          dragged.current = false;
+          e.preventDefault();
+          e.stopPropagation();
+        }}
+        className={`gutter no-bar relative flex snap-x snap-proximity scroll-px-(--g) gap-3 overflow-x-auto select-none lg:gap-5 ${hand}`}
+      >
+        {children}
       </div>
     </div>
   );
