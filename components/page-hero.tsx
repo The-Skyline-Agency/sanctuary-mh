@@ -12,8 +12,8 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 export function PageHero({ title, meta, cta = true }: { title: string; meta?: ReactNode; cta?: boolean }) {
   const size = title.length > 40 ? "text-[34px] lg:text-[clamp(38px,3.8vw,52px)]" : "text-[40px] lg:text-[clamp(48px,5vw,68px)]";
   return (
-    <section className="gutter relative isolate flex flex-col gap-7 overflow-hidden bg-moss py-12 text-white lg:min-h-[340px] lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:py-20">
-      <Bloom className="-top-14 -right-24 w-[300px] lg:top-1/2 lg:-right-[150px] lg:w-[600px] lg:-translate-y-1/2" />
+    <section className="gutter relative isolate flex flex-col gap-6 overflow-hidden bg-moss py-9 text-white lg:min-h-[200px] lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:py-11">
+      <Bloom className="top-5 -right-12 w-[210px] lg:top-7 lg:-right-8 lg:w-[360px]" />
       <div className="flex flex-col gap-4 lg:max-w-[760px] lg:gap-6">
         <h1 className={`font-serif leading-[1.08] font-medium tracking-[-.01em] lg:leading-[1.06] lg:tracking-[-.02em] ${size}`}><Words text={title} /></h1>
         {meta && <div className="enter text-[#e4e7dc]" style={d(200)}>{meta}</div>}
