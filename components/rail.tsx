@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Chevron } from "./icons";
 
-/* Sideways card row: swipe on touch, drag with the mouse, with a scroll line and arrows below */
+/* Sideways card row: swipe on touch, drag with the mouse, arrows beside the title and a scroll line below */
 export function Rail({ label, head, children, light }: { label: string; head?: ReactNode; children: ReactNode; light?: boolean }) {
   const row = useRef<HTMLDivElement>(null);
   const thumb = useRef<HTMLSpanElement>(null);
@@ -90,7 +90,13 @@ export function Rail({ label, head, children, light }: { label: string; head?: R
 
   return (
     <div role="group" aria-label={label} className="flex flex-col gap-5 lg:gap-8">
-      <div className={`gutter ${head ? "" : "max-lg:hidden"}`}>{head ?? <p className="font-serif text-[28px] leading-[1.2] font-medium">{label}</p>}</div>
+      <div className={`gutter flex items-end justify-between gap-8 ${head ? "" : "max-lg:hidden"}`}>
+        {head ?? <p className="font-serif text-[28px] leading-[1.2] font-medium">{label}</p>}
+        <div className={`hidden shrink-0 gap-2.5 ${fits ? "" : "lg:flex"}`}>
+          <button type="button" aria-label="Previous" disabled={at.start} onClick={() => move(-1)} className={arrow}><Chevron className="rotate-180" /></button>
+          <button type="button" aria-label="Next" disabled={at.end} onClick={() => move(1)} className={arrow}><Chevron /></button>
+        </div>
+      </div>
       <div
         ref={row}
         onPointerDown={down}
@@ -109,15 +115,11 @@ export function Rail({ label, head, children, light }: { label: string; head?: R
       >
         {children}
       </div>
-      <div className={`gutter flex items-center gap-8 ${fits ? "hidden" : ""}`}>
-        <div aria-hidden onPointerDown={seek} onPointerMove={seek} onPointerUp={release} onPointerCancel={release} className="group flex h-6 flex-1 cursor-pointer touch-none items-center">
+      <div className={`gutter ${fits ? "hidden" : ""}`}>
+        <div aria-hidden onPointerDown={seek} onPointerMove={seek} onPointerUp={release} onPointerCancel={release} className="group flex h-6 cursor-pointer touch-none items-center">
           <div className={`relative h-[3px] w-full rounded-full ${light ? "bg-white/20" : "bg-line"}`}>
             <span ref={thumb} className={`absolute inset-y-0 rounded-full transition-colors ${light ? "bg-white" : "bg-clay group-hover:bg-clay-deep"}`} />
           </div>
-        </div>
-        <div className="hidden shrink-0 gap-2.5 lg:flex">
-          <button type="button" aria-label="Previous" disabled={at.start} onClick={() => move(-1)} className={arrow}><Chevron className="rotate-180" /></button>
-          <button type="button" aria-label="Next" disabled={at.end} onClick={() => move(1)} className={arrow}><Chevron /></button>
         </div>
       </div>
     </div>
