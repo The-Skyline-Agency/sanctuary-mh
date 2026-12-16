@@ -34,21 +34,6 @@ export function getPage(path: string) {
   return page;
 }
 
-const hubs: Record<string, string> = {
-  conditions: "What we treat",
-  treatment: "Levels of care",
-  "how-we-help": "How we help",
-  insurance: "Insurance",
-  tennessee: "Tennessee",
-  florida: "Florida",
-  blog: "Blog",
-};
-
-export function crumbs(path: string) {
-  const parts = path.split("/").filter(Boolean);
-  return parts.length < 2 ? [] : [{ href: `/${parts[0]}`, title: hubs[parts[0]] }];
-}
-
 /* Pages under a hub that have no card of their own, such as the wellness guides and the city pages */
 export function childPages(hub: string) {
   const carded = new Set(Object.values(cards).flat().map((c) => c.href));

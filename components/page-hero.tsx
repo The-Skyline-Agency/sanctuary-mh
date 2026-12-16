@@ -1,61 +1,49 @@
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import type { Node, Photo as PhotoT } from "@/lib/content";
 import { PHONE, TEL } from "@/lib/site";
 import { Column } from "./body";
-import { Emblem } from "./emblem";
-import { Chevron, Phone } from "./icons";
+import { Bloom, Phone } from "./icons";
 import { Photo } from "./photo";
 import { Words } from "./words";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
-type Crumb = { href: string; title: string };
 
-/* Top of every inner page: the 3D mark over moss green. The page photo below overlaps its edge. */
-export function PageHero({ title, crumbs = [], meta, overlap = true, cta = true }: { title: string; crumbs?: Crumb[]; meta?: ReactNode; overlap?: boolean; cta?: boolean }) {
-  const size = title.length > 40 ? "text-[34px] lg:text-[clamp(40px,4.2vw,56px)]" : "text-[40px] lg:text-[clamp(48px,5.2vw,72px)]";
+/* Top of every inner page: title on the left, calls to action on the right, the mark faint at the right edge */
+export function PageHero({ title, meta, cta = true }: { title: string; meta?: ReactNode; cta?: boolean }) {
+  const size = title.length > 40 ? "text-[34px] lg:text-[clamp(38px,3.8vw,52px)]" : "text-[40px] lg:text-[clamp(48px,5vw,68px)]";
   return (
-    <section className={`gutter relative isolate overflow-hidden bg-moss text-white ${overlap ? "pb-[104px] lg:pb-[184px]" : "pb-14 lg:pb-[104px]"}`}>
-      <Emblem className="absolute top-0 -right-3 -z-10 size-[170px] lg:top-[46%] lg:right-[calc(var(--g)-40px)] lg:size-[clamp(340px,34vw,480px)] lg:-translate-y-1/2" />
-      <div className="flex flex-col gap-4 pt-7 lg:min-h-[400px] lg:w-[min(680px,60%)] lg:justify-center lg:gap-7 lg:pt-16">
-        <nav aria-label="Breadcrumb" className="enter flex flex-wrap items-center gap-1.5 pr-36 text-[14px] text-[#e4e7dc] lg:pr-0 lg:text-[15px]">
-          <Link href="/" className="underline-offset-4 hover:underline">Home</Link>
-          {crumbs.map((c) => (
-            <span key={c.href} className="flex items-center gap-1.5">
-              <Chevron className="size-3.5! opacity-70" />
-              <Link href={c.href} className="underline-offset-4 hover:underline">{c.title}</Link>
-            </span>
-          ))}
-        </nav>
-        <h1 className={`mt-24 font-serif leading-[1.08] font-medium tracking-[-.01em] lg:mt-0 lg:leading-[1.04] lg:tracking-[-.02em] ${size}`}><Words text={title} /></h1>
+    <section className="gutter relative isolate flex flex-col gap-7 overflow-hidden bg-moss py-12 text-white lg:min-h-[340px] lg:flex-row lg:items-center lg:justify-between lg:gap-16 lg:py-20">
+      <Bloom className="-top-14 -right-24 w-[300px] lg:top-1/2 lg:-right-[150px] lg:w-[600px] lg:-translate-y-1/2" />
+      <div className="flex flex-col gap-4 lg:max-w-[760px] lg:gap-6">
+        <h1 className={`font-serif leading-[1.08] font-medium tracking-[-.01em] lg:leading-[1.06] lg:tracking-[-.02em] ${size}`}><Words text={title} /></h1>
         {meta && <div className="enter text-[#e4e7dc]" style={d(200)}>{meta}</div>}
-        {cta && (
-          <div className="enter flex flex-col gap-2.5 pt-2 lg:flex-row lg:gap-3 lg:pt-0" style={d(220)}>
-            <a href={TEL} data-first-call className="btn-clay h-14 text-[17px] lg:text-[16px]"><Phone className="size-[19px]" />Call {PHONE}</a>
-            <a href="#callback" className="btn h-14 border-[1.5px] border-white/40 hover:border-white">Request a callback</a>
-          </div>
-        )}
       </div>
+      {cta && (
+        <div className="enter flex flex-col gap-2.5 lg:shrink-0 lg:gap-3 xl:flex-row" style={d(220)}>
+          <a href={TEL} data-first-call className="btn-clay h-14 text-[17px] lg:text-[16px]"><Phone className="size-[19px]" />Call {PHONE}</a>
+          <a href="#callback" className="btn h-14 border-[1.5px] border-white/40 hover:border-white">Request a callback</a>
+        </div>
+      )}
     </section>
   );
 }
 
-/* Opening copy beside the photo that overlaps the hero */
+/* Opening copy beside its photo: tops line up, and the photo grows with the copy up to a limit */
 export function Intro({ eyebrow, title, body, images, children }: { eyebrow?: string; title: string; body: Node[]; images: PhotoT[]; children?: ReactNode }) {
   const [main, second] = images;
   return (
-    <section className="gutter relative z-10 grid gap-8 pb-14 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-[clamp(48px,6vw,88px)] lg:pb-[104px]">
-      <div className="relative -mt-16 self-start lg:-mt-[120px]">
-        <div className="enter h-[240px] overflow-hidden rounded-[18px] sm:h-[340px] lg:h-[480px] lg:rounded-[22px]" style={d(260)}>
+    <section className="gutter grid gap-8 py-10 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-[clamp(48px,6vw,88px)] lg:py-[104px]">
+      <div className="relative lg:max-h-[640px] lg:min-h-[420px]">
+        <div className="enter h-[240px] overflow-hidden rounded-[18px] sm:h-[340px] lg:absolute lg:inset-0 lg:h-auto lg:rounded-[22px]" style={d(260)}>
           <Photo src={main.src} alt={main.alt} priority sizes="(min-width: 900px) 640px, 100vw" className="h-full w-full" />
         </div>
         {second && (
-          <div className="enter absolute right-6 -bottom-12 hidden h-[190px] w-[240px] overflow-hidden rounded-2xl border-[6px] border-sand xl:block" style={d(420)}>
+          <div className="enter absolute right-6 bottom-6 hidden h-[190px] w-[240px] overflow-hidden rounded-2xl border-[6px] border-sand xl:block" style={d(420)}>
             <Photo src={second.src} alt={second.alt} sizes="240px" className="h-full w-full" />
           </div>
         )}
       </div>
-      <div className="flex flex-col gap-5 lg:gap-7 lg:pt-16">
+      <div className="flex flex-col gap-5 lg:gap-7">
         <div className="flex flex-col gap-2 lg:gap-4">
           {eyebrow && <p className="text-xs font-semibold tracking-[.12em] text-clay uppercase">{eyebrow}</p>}
           <h2 className="h2">{title}</h2>

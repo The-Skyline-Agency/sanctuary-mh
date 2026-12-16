@@ -9,7 +9,7 @@ export const metadata = meta(page.path, page.title, page.description);
 export default function Privacy() {
   return (
     <>
-      <PageHero title={page.h1} overlap={false} cta={false} />
+      <PageHero title={page.h1} cta={false} />
       <section className="gutter bg-white py-14 lg:py-[104px]">
         <div className="mx-auto flex max-w-[720px] flex-col gap-7">
           {page.blocks.map((b, i) => b.type === "text" && (

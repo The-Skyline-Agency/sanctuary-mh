@@ -14,12 +14,12 @@ export default function Blog() {
   return (
     <>
       <PageHero title="Blog" cta={false} />
-      <section className="gutter relative z-10 flex flex-col gap-12 pb-14 lg:gap-20 lg:pb-[104px]">
-        <Link href={`/blog/${first.slug}`} className="group -mt-16 grid gap-6 lg:-mt-[120px] lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-[clamp(48px,6vw,88px)]">
+      <section className="gutter flex flex-col gap-12 pt-10 pb-14 lg:gap-20 lg:py-[104px]">
+        <Link href={`/blog/${first.slug}`} className="group grid gap-6 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-[clamp(48px,6vw,88px)]">
           <div className="enter h-[240px] overflow-hidden rounded-[18px] sm:h-[340px] lg:h-[480px] lg:rounded-[22px]">
             <Photo src={first.image} alt="" priority sizes="(min-width: 900px) 640px, 100vw" className="h-full w-full transition-transform duration-600 ease-out-expo group-hover:scale-103" />
           </div>
-          <div className="flex flex-col gap-3 lg:gap-5 lg:self-end lg:pb-6">
+          <div className="flex flex-col gap-3 lg:gap-5">
             <time dateTime={first.date} className="text-[15px] text-soft">{formatDate(first.date)}</time>
             <h2 className="h2">{first.title}</h2>
             <span className="more">Read article <Chevron /></span>

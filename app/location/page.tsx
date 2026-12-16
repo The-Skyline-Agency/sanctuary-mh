@@ -11,7 +11,7 @@ export const metadata = meta(page.path, page.title, page.description);
 export default function Location() {
   return (
     <>
-      <PageHero title={page.h1} overlap={false} />
+      <PageHero title={page.h1} />
       <Locations />
       <WhyAndCallback />
       <Gallery block={page.blocks.find((b): b is GalleryBlock => b.type === "gallery")!} />
