@@ -3246,17 +3246,89 @@
       "html": "<strong>Here are some signs that indicate it might be time to seek treatment for anxiety:</strong>"
      },
      {
-      "t": "ul",
+      "t": "accordion",
       "items": [
-       "<strong>Persistent Worry or Fear</strong>: If you find yourself constantly worrying or feeling fearful, especially about things that might not warrant such a strong emotional response, it could be a sign of an anxiety disorder.",
-       "<strong>Physical Symptoms</strong>: Anxiety can manifest physically, leading to symptoms such as muscle tension, headaches, stomachaches, fatigue, and difficulty sleeping. If these symptoms are impacting your overall well-being, seeking help is important.",
-       "<strong>Avoidance of Activities</strong>: If anxiety is causing you to avoid certain activities, situations, or places, it may be affecting your quality of life. Avoidance can be a sign that anxiety is impacting your daily functioning.",
-       "<strong>Impact on Relationships</strong>: Anxiety can affect your relationships with friends, family, and colleagues. If you notice changes in your ability to connect with others or if your anxiety is causing strain in your relationships, it’s worth seeking support.",
-       "<strong>Changes in Behavior</strong>: Significant changes in behavior, such as increased irritability, restlessness, or difficulty concentrating, can be indicators of anxiety. If these changes are causing distress, it’s a signal to consider seeking help.",
-       "<strong>Panic Attacks</strong>: If you experience sudden and intense periods of fear, known as panic attacks, it’s important to seek professional guidance. Panic attacks can be a sign of various anxiety disorders.",
-       "<strong>Occupational or Academic Impairment</strong>: If anxiety is affecting your performance at work or school, seeking treatment can help you manage stress and improve your ability to function in these areas.",
-       "<strong>Physical Health Concerns</strong>: Anxiety can contribute to or exacerbate physical health issues. If you’re experiencing unexplained physical symptoms or if anxiety is affecting pre-existing health conditions, it’s essential to seek assistance.",
-       "<strong>Significant Distress</strong>: If your anxiety is causing significant distress and is affecting your overall well-being, it’s a clear indicator that professional support is needed."
+       {
+        "q": "Persistent Worry or Fear",
+        "body": [
+         {
+          "t": "p",
+          "html": "If you find yourself constantly worrying or feeling fearful, especially about things that might not warrant such a strong emotional response, it could be a sign of an anxiety disorder."
+         }
+        ]
+       },
+       {
+        "q": "Physical Symptoms",
+        "body": [
+         {
+          "t": "p",
+          "html": "Anxiety can manifest physically, leading to symptoms such as muscle tension, headaches, stomachaches, fatigue, and difficulty sleeping. If these symptoms are impacting your overall well-being, seeking help is important."
+         }
+        ]
+       },
+       {
+        "q": "Avoidance of Activities",
+        "body": [
+         {
+          "t": "p",
+          "html": "If anxiety is causing you to avoid certain activities, situations, or places, it may be affecting your quality of life. Avoidance can be a sign that anxiety is impacting your daily functioning."
+         }
+        ]
+       },
+       {
+        "q": "Impact on Relationships",
+        "body": [
+         {
+          "t": "p",
+          "html": "Anxiety can affect your relationships with friends, family, and colleagues. If you notice changes in your ability to connect with others or if your anxiety is causing strain in your relationships, it’s worth seeking support."
+         }
+        ]
+       },
+       {
+        "q": "Changes in Behavior",
+        "body": [
+         {
+          "t": "p",
+          "html": "Significant changes in behavior, such as increased irritability, restlessness, or difficulty concentrating, can be indicators of anxiety. If these changes are causing distress, it’s a signal to consider seeking help."
+         }
+        ]
+       },
+       {
+        "q": "Panic Attacks",
+        "body": [
+         {
+          "t": "p",
+          "html": "If you experience sudden and intense periods of fear, known as panic attacks, it’s important to seek professional guidance. Panic attacks can be a sign of various anxiety disorders."
+         }
+        ]
+       },
+       {
+        "q": "Occupational or Academic Impairment",
+        "body": [
+         {
+          "t": "p",
+          "html": "If anxiety is affecting your performance at work or school, seeking treatment can help you manage stress and improve your ability to function in these areas."
+         }
+        ]
+       },
+       {
+        "q": "Physical Health Concerns",
+        "body": [
+         {
+          "t": "p",
+          "html": "Anxiety can contribute to or exacerbate physical health issues. If you’re experiencing unexplained physical symptoms or if anxiety is affecting pre-existing health conditions, it’s essential to seek assistance."
+         }
+        ]
+       },
+       {
+        "q": "Significant Distress",
+        "body": [
+         {
+          "t": "p",
+          "html": "If your anxiety is causing significant distress and is affecting your overall well-being, it’s a clear indicator that professional support is needed."
+         }
+        ]
+       }
       ]
      },
      {
