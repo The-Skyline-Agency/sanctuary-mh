@@ -55,7 +55,30 @@ function Accordion({ items, light }: { items: { q: string; body: Node[] }[]; lig
   );
 }
 
-const isProse = (n?: Node) => n?.t === "p" || n?.t === "h3" || n?.t === "ul" || n?.t === "ol";
+/* A list where every item opens with a percentage ("Over 60% of people...") reads better as figures */
+const figure = /^(Over )?(\d+(?:\.\d+)?)% (of .+)$/;
+const isFigures = (n?: Node) => n?.t === "ul" && n.items.length > 1 && n.items.every((html) => figure.test(html));
+
+function Figures({ items, light }: { items: string[]; light?: boolean }) {
+  return (
+    <ul className="grid gap-3 sm:grid-cols-2 lg:gap-4">
+      {items.map((html) => {
+        const [, over, n, text] = html.match(figure)!;
+        return (
+          <li key={html} data-rv className={`flex flex-col gap-2.5 rounded-[18px] border p-5 lg:gap-3 lg:p-7 ${light ? "border-white/20 bg-white/10" : "border-line bg-[#fbf9f4]"}`}>
+            <span className={`flex items-baseline gap-2 font-serif text-[48px] leading-none font-medium lg:text-[60px] ${light ? "text-peach" : "text-clay"}`}>
+              {over && <span className="text-[20px] lg:text-[24px]">{over.trim()}</span>}
+              <span><span data-count={n}>{n}</span>%</span>
+            </span>
+            <span className={`leading-[1.5] lg:text-[17px] ${light ? "" : "text-soft"}`} dangerouslySetInnerHTML={{ __html: text }} />
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+const isProse = (n?: Node) => !isFigures(n) && (n?.t === "p" || n?.t === "h3" || n?.t === "ul" || n?.t === "ol");
 
 /* Splits a body into column content and full-width card rows, keeping the original order */
 export function splitBody(nodes: Node[]) {
@@ -78,7 +101,8 @@ export function Column({ nodes, light }: { nodes: Node[]; light?: boolean }) {
       const run = [n];
       while (isProse(nodes[i + 1])) run.push(nodes[++i]);
       out.push(<Prose key={i} nodes={run} />);
-    } else if (n.t === "accordion") {
+    } else if (n.t === "ul") out.push(<Figures key={i} items={n.items} light={light} />);
+    else if (n.t === "accordion") {
       // neighbouring lists read as one, with a single line between rows
       const items = [...n.items];
       for (let next = nodes[i + 1]; next?.t === "accordion"; next = nodes[++i + 1]) items.push(...next.items);
