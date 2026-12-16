@@ -61,10 +61,10 @@ export function Header({ nav }: { nav: NavItem[] }) {
                 {item.title}
               </Link>
               <div
-                className={`absolute top-[76px] left-1/2 -translate-x-1/2 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgb(21_23_15/.18)] transition-[opacity,translate,visibility] duration-200 ${item.items.length > 7 ? "grid w-[520px] grid-cols-2" : "w-[272px]"} ${open === item.href ? "visible" : "invisible -translate-y-1.5 opacity-0"}`}
+                className={`absolute top-[76px] left-1/2 -translate-x-1/2 rounded-2xl bg-white p-2 shadow-[0_12px_32px_rgb(21_23_15/.18)] transition-[opacity,translate,visibility] duration-200 ${item.items.length > 7 ? "grid w-max grid-cols-[auto_auto] gap-x-2" : "w-max min-w-[220px]"} ${open === item.href ? "visible" : "invisible -translate-y-1.5 opacity-0"}`}
               >
                 {item.items.map((l) => (
-                  <Link key={l.href} href={l.href} onClick={() => setOpen(null)} className="block rounded-[10px] px-3.5 py-2.5 text-[15px] text-ink hover:bg-sand">
+                  <Link key={l.href} href={l.href} onClick={() => setOpen(null)} className="block rounded-[10px] px-3.5 py-2.5 text-[15px] whitespace-nowrap text-ink hover:bg-sand">
                     {l.title}
                   </Link>
                 ))}
