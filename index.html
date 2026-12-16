@@ -41,13 +41,18 @@ body{background:#F6F3EC}
 .menu{display:none!important}
 .hd-call{width:auto!important;height:48px!important;border-radius:14px!important;padding:0 18px;gap:10px;color:#1F2219!important;text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
 .hd-num{display:inline}
-.hero{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(40px,5vw,72px);align-items:center;padding:56px var(--g) 80px!important}
-.hero-media{order:2}
-.hero-media img{height:clamp(440px,calc(100vh - 230px),580px)!important;border-radius:22px}
-.hero-copy{padding:0!important;gap:24px!important}
-.hero h1{font-size:clamp(48px,5.4vw,76px)!important;line-height:1.02!important;letter-spacing:-.02em!important}
-.hero-copy>p{font-size:19px!important;max-width:46ch}
-.gr{min-height:60px!important;font-size:15px!important;gap:12px!important}
+.hero{position:relative;isolation:isolate;display:flex!important;align-items:center;min-height:clamp(620px,calc(100vh - 84px),860px);padding:64px var(--g)!important;background:#15170F}
+.hero-media{position:absolute!important;inset:0;z-index:-1}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(21,23,15,.88) 0%,rgba(21,23,15,.76) 30%,rgba(21,23,15,.46) 52%,rgba(21,23,15,0) 76%)}
+.hero-media img{height:100%!important;position:absolute;inset:0;object-position:60% 42%}
+.hero-media>div{z-index:1;left:auto!important;right:max(var(--g),116px);bottom:36px!important;font-size:14px!important;padding:9px 16px!important}
+.hero-copy{padding:0!important;gap:24px!important;width:min(540px,50%);color:#FFFFFF}
+.hero h1{font-size:clamp(52px,5.6vw,80px)!important;line-height:1.02!important;letter-spacing:-.02em!important}
+.hero-copy>p{font-size:19px!important;color:#EEF0E8!important}
+.cta>a:nth-child(2){background:#F6F3EC;border-color:#F6F3EC!important}
+.cta>a:nth-child(2):hover{background:#FFFFFF}
+.gr{min-height:60px!important;font-size:15px!important;gap:12px!important;color:#FFFFFF!important;border-color:rgba(255,255,255,.4)!important}
+.gr>span:nth-child(2){color:#F0A75A!important}
 .insu{padding:72px var(--g)!important;display:grid!important;grid-template-columns:1fr auto;align-items:end;gap:32px!important}
 .ins-grid{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:10px!important}
 .ins{height:84px}
@@ -102,7 +107,7 @@ body{background:#F6F3EC}
 .cta>a{flex:1 1 0;height:60px!important;white-space:nowrap;font-size:16px!important}
 .cta>a:nth-child(2){flex-grow:1.25}
 .cta>a:first-child:hover,.ft-call:hover{background:#8F3B17!important}
-.cta>a:nth-child(2):hover,.fac>a:hover{border-color:#1F2219!important}
+.fac>a:hover{border-color:#1F2219!important}
 .fab{right:32px;bottom:32px}
 }
 @media(min-width:900px) and (max-width:1199px){
@@ -129,7 +134,7 @@ body{background:#F6F3EC}
 <!-- Hero -->
 <section class="hero" style="padding: 0 0 48px">
 <div class="hero-media" style="position: relative">
-<img src="https://sanctuarymh.com/_next/static/media/exterior.6b4edd60.webp" alt="Sanctuary residential property in Southwest Ranches, Florida" style="display: block; width: 100%; height: 300px; object-fit: cover">
+<picture><source media="(min-width:900px)" srcset="/images/hero-exterior.webp"><img src="https://sanctuarymh.com/_next/static/media/exterior.6b4edd60.webp" alt="Sanctuary residential property in Southwest Ranches, Florida" style="display: block; width: 100%; height: 300px; object-fit: cover"></picture>
 <div style="position: absolute; left: 20px; bottom: 16px; background: #F6F3EC; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: #46503A; display: flex; gap: 6px; align-items: center"><span style="width: 7px; height: 7px; border-radius: 4px; background: #A8481E"></span>New location · Southwest Ranches, FL</div>
 </div>
 <div class="hero-copy" style="padding: 28px 20px 0; display: flex; flex-direction: column; gap: 16px">
