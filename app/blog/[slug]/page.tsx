@@ -4,7 +4,7 @@ import { PageHero } from "@/components/page-hero";
 import { Photo } from "@/components/photo";
 import { PostCard } from "@/components/post-card";
 import { Heading, WhyAndCallback } from "@/components/sections";
-import { formatDate, posts } from "@/lib/content";
+import { formatDate, lead, posts } from "@/lib/content";
 import { meta } from "@/lib/metadata";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -27,7 +27,7 @@ export default async function PostPage({ params }: Props) {
   const related = [1, 2, 3].map((i) => posts[(at + i) % posts.length]);
   return (
     <>
-      <PageHero title={post.title} cta={false} meta={<time dateTime={post.date}>{formatDate(post.date)}</time>} />
+      <PageHero title={post.title} lead={lead(`/blog/${post.slug}`)} cta={false} meta={<time dateTime={post.date}>{formatDate(post.date)}</time>} />
       <article className="gutter pt-10 pb-14 lg:py-[104px]">
         <div className="enter h-[240px] overflow-hidden rounded-[18px] sm:h-[340px] lg:h-[540px] lg:rounded-[22px]">
           <Photo src={post.image} alt="" priority sizes="(min-width: 1200px) 1200px, 100vw" className="h-full w-full" />

@@ -6,7 +6,7 @@ import { Heading } from "./sections";
 
 type Props = { block: TextBlock; tone: "white" | "sand" | "moss"; flip: boolean; current: string; shown: Set<SetName> };
 
-const bg = { white: "bg-white", sand: "bg-sand", moss: "on-moss relative isolate overflow-hidden bg-moss text-white" };
+const bg = { white: "bg-white", sand: "bg-sand", moss: "on-moss relative isolate overflow-clip bg-moss text-white" };
 const two = "gutter grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-[clamp(48px,6vw,96px)]";
 
 /* A heading with its copy. Layout follows the content: beside a photo, or heading left and copy right. */

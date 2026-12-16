@@ -5,7 +5,7 @@ import { LinkGrid } from "@/components/link-grid";
 import { Intro, PageHero } from "@/components/page-hero";
 import { Heading, HelpBand, Insurance, Stats, WhyAndCallback } from "@/components/sections";
 import { TextSection } from "@/components/text-section";
-import { childPages, getPage, pages, type SetName, type TextBlock } from "@/lib/content";
+import { childPages, getPage, lead, pages, type SetName, type TextBlock } from "@/lib/content";
 import { meta } from "@/lib/metadata";
 
 /* These have their own layout in their own folders */
@@ -58,7 +58,7 @@ export default async function ContentPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={page.h1} />
+      <PageHero title={page.h1} lead={lead(page.path)} />
       <Intro {...intro} />
       {sections}
       {extra && (

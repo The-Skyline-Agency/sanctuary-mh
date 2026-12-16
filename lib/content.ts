@@ -1,4 +1,5 @@
 import cardsJson from "@/content/cards.json";
+import leadsJson from "@/content/leads.json";
 import pagesJson from "@/content/pages.json";
 import postsJson from "@/content/posts.json";
 import sizesJson from "@/content/image-sizes.json";
@@ -26,6 +27,8 @@ export type Card = { href: string; img: string; title: string; desc: string };
 export const pages = pagesJson as unknown as Page[];
 export const posts = postsJson as unknown as Post[];
 export const cards = cardsJson as Record<SetName, Card[]>;
+/* One line under the title of each page */
+export const lead = (path: string) => (leadsJson as Record<string, string>)[path];
 export const imageSize = (src: string) => (sizesJson as Record<string, number[]>)[src] ?? [1600, 1067];
 
 export function getPage(path: string) {

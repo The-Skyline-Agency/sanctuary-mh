@@ -3,7 +3,7 @@ import { VerifyForm } from "@/components/callback-form";
 import { Chevron } from "@/components/icons";
 import { Intro, PageHero } from "@/components/page-hero";
 import { Heading, HelpBand, Insurance } from "@/components/sections";
-import { getPage, type TextBlock } from "@/lib/content";
+import { getPage, lead, type TextBlock } from "@/lib/content";
 import { meta } from "@/lib/metadata";
 
 const page = getPage("/insurance");
@@ -19,7 +19,7 @@ export default function InsurancePage() {
   }
   return (
     <>
-      <PageHero title={page.h1} />
+      <PageHero title={page.h1} lead={lead(page.path)} />
       <Intro {...intro}>
         <div data-rv className="flex flex-wrap gap-x-7">
           <Link href="/insurance/anthem-bcbs" className="more">Anthem BCBS <Chevron /></Link>
